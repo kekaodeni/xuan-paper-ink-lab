@@ -1,0 +1,23 @@
+{
+  "name": "xuan-paper-ink-lab",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "showcase": "node tools/capture-showcase.mjs",
+    "audit:release": "node tools/audit.mjs",
+    "test:standalone": "node tests/standalone.mjs",
+    "test:examples": "node tests/examples.mjs",
+    "test:physics": "node tests/physics-invariants.mjs && node tests/paper-grid.mjs && npm run test:ink",
+    "test:ink": "node tests/ink-invariants.mjs && node tests/rewet.mjs && node tests/materials.mjs && node tests/studio.mjs",
+    "test:brush": "node tests/brush.mjs && node tests/brush-studio.mjs && node tests/streaks.mjs && node tests/cadence.mjs && node tests/gestures.mjs",
+    "test:slow": "node tests/slow-mouse.mjs",
+    "test:mouse": "npm run test:slow && node tests/mouse-studio.mjs && node tests/contact-release.mjs && node tests/brush.mjs --mouse",
+    "test:studio": "node tests/layout.mjs && node tests/studio-acceptance.mjs && node tests/studio-load.mjs && node tests/friction.mjs && node tests/music.mjs",
+    "test": "npm run test:all",
+    "test:all": "npm run test:standalone && npm run test:examples && npm run test:physics && npm run test:brush && npm run test:mouse && npm run test:studio"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

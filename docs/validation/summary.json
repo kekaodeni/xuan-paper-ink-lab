@@ -1,0 +1,338 @@
+{
+  "node": "v24.19.0",
+  "chrome": "Chrome/159.0.8154.110",
+  "water": [
+    {
+      "paper": "raw-xuan",
+      "precision": "fp16",
+      "uniform": false,
+      "steps": 600,
+      "faultPixels": 0,
+      "maxDrift": 2.3219645783889575e-7
+    },
+    {
+      "paper": "sized-alum",
+      "precision": "fp16",
+      "uniform": false,
+      "steps": 600,
+      "faultPixels": 0,
+      "maxDrift": 1.417971028372378e-7
+    },
+    {
+      "paper": "raw-xuan",
+      "precision": "fp32",
+      "uniform": false,
+      "steps": 600,
+      "faultPixels": 0,
+      "maxDrift": 2.7486448961333565e-7
+    },
+    {
+      "paper": "raw-xuan",
+      "precision": "fp16",
+      "uniform": true,
+      "steps": 600,
+      "faultPixels": 0,
+      "maxDrift": 6.575730120417234e-7
+    }
+  ],
+  "brush": {
+    "brush-fp16": {
+      "draws": 600,
+      "maxRelativeError": 1.2262834464178771e-7,
+      "glError": 0
+    },
+    "brush-fp32": {
+      "draws": 600,
+      "maxRelativeError": 1.7960078259165084e-7,
+      "glError": 0
+    },
+    "mouse-physics-fp16": {
+      "draws": 600,
+      "maxRelativeError": 6.484105864012827e-9,
+      "glError": 0
+    },
+    "mouse-physics-fp32": {
+      "draws": 600,
+      "maxRelativeError": 3.822005036507676e-9,
+      "glError": 0
+    }
+  },
+  "inkAt1440": {
+    "raw": {
+      "pigmentRadius": 45.230273473672725,
+      "cv": 0.05768422213445355,
+      "rx": 1.1607204685360768,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 1.2523757440203307
+    },
+    "noEdge": {
+      "pigmentRadius": 44.70290220401622,
+      "cv": 0.05577144077155281,
+      "rx": 1.1408091196547099,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 0.6229683581883736
+    },
+    "noFilter": {
+      "pigmentRadius": 50.2762250590225,
+      "cv": 0.06871859183335358,
+      "rx": 1.1833168442370419,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 2.022772833382712
+    },
+    "uniform": {
+      "pigmentRadius": 46.26698590340625,
+      "cv": 0.004758479353900569,
+      "rx": 0.9999850046735405,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 1.2402592235942143
+    },
+    "half": {
+      "pigmentRadius": 35.188427888369006,
+      "cv": 0.016674544077052118,
+      "rx": 1.043936091424149,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 0.849422309351782
+    },
+    "sized": {
+      "pigmentRadius": 31.483598675760117,
+      "cv": 0.00999897276019444,
+      "rx": 1.0005246472266986,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 0.5925213979002056
+    },
+    "hemp": {
+      "pigmentRadius": 40.96498163017951,
+      "cv": 0.16852371445236886,
+      "rx": 1.5589897960163464,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 0.6650891732278106
+    },
+    "rotated": {
+      "pigmentRadius": 41.247622254529546,
+      "cv": 0.18927346239968826,
+      "rx": 0.6232226441763782,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 0.7251469216888894
+    },
+    "gold": {
+      "pigmentRadius": 43.096846588612706,
+      "cv": 0.06338428370051219,
+      "rx": 1.1963332714302854,
+      "leak": 0,
+      "errors": 0,
+      "edgeRatio": 1.2093189235027955
+    }
+  },
+  "dryLoss": 0,
+  "release": {
+    "cases": 14,
+    "changed": 0
+  },
+  "horizontal": [
+    0.8333333333333334,
+    0.7435897435897436,
+    0.8095238095238095,
+    0.8,
+    0.9047619047619048,
+    0.7380952380952381,
+    0.8095238095238095,
+    0.8048780487804879
+  ],
+  "wrist": [
+    {
+      "ms": 200,
+      "body": 47,
+      "tip": 8
+    },
+    {
+      "ms": 175,
+      "body": 46,
+      "tip": 8
+    },
+    {
+      "ms": 150,
+      "body": 45,
+      "tip": 8
+    }
+  ],
+  "slow": [
+    {
+      "i": 0,
+      "avg": 51.990671641791046,
+      "cv": 0.022796922066356657,
+      "coverageCV": 0.04699947143222376,
+      "bulb": 1.0127084988085782
+    },
+    {
+      "i": 1,
+      "avg": 46.56024096385542,
+      "cv": 0.014900388003600197,
+      "coverageCV": 0.014900388003600197,
+      "bulb": 1.0026737967914439
+    },
+    {
+      "i": 2,
+      "avg": 40.453061224489794,
+      "cv": 0.04192478518820267,
+      "coverageCV": 0.04192478518820267,
+      "bulb": 0.9771986970684038
+    },
+    {
+      "i": 3,
+      "avg": 40.57676348547718,
+      "cv": 0.06759158024093254,
+      "coverageCV": 0.06759158024093254,
+      "bulb": 1.0148107515085025
+    },
+    {
+      "i": 4,
+      "avg": 46.94859813084112,
+      "cv": 0.00533681959528397,
+      "coverageCV": 0.00533681959528397,
+      "bulb": 0.9825327510917031
+    }
+  ],
+  "studio": {
+    "audio": {
+      "peak": 0.017554672434926033,
+      "tail": 0
+    },
+    "goldPeak": 0.004285459406673908,
+    "png": [
+      "image/png",
+      2048,
+      2048,
+      242,
+      14
+    ],
+    "errors": []
+  },
+  "layout": [
+    {
+      "width": 1440,
+      "scrollY": 0,
+      "xOverflow": 0,
+      "yOverflow": 0,
+      "labOverflow": 0,
+      "top": 93.5,
+      "bottom": 743.078125,
+      "footer": 791,
+      "split": true,
+      "share": true,
+      "steps": true,
+      "hint": "拖动挥毫　 ·　 Shift 清水　 ·　 滚轮缩放　 ·　 空格平移"
+    },
+    {
+      "width": 430,
+      "scrollY": 0,
+      "xOverflow": 0,
+      "yOverflow": 0,
+      "labOverflow": 0,
+      "top": 108,
+      "bottom": 720,
+      "footer": 735,
+      "split": true,
+      "share": true,
+      "steps": false,
+      "hint": "落笔挥毫　·　调笔可双色蘸墨"
+    },
+    {
+      "width": 600,
+      "scrollY": 0,
+      "xOverflow": 0,
+      "yOverflow": 0,
+      "labOverflow": 0,
+      "top": 108,
+      "bottom": 720,
+      "footer": 735,
+      "split": true,
+      "share": true,
+      "steps": false,
+      "hint": "落笔挥毫　·　调笔可双色蘸墨"
+    }
+  ],
+  "music": {
+    "rows": [
+      {
+        "width": 320,
+        "overflow": 0,
+        "brandGap": 31.171875,
+        "demosGap": null,
+        "right": 14
+      },
+      {
+        "width": 360,
+        "overflow": 0,
+        "brandGap": 71.171875,
+        "demosGap": null,
+        "right": 14
+      },
+      {
+        "width": 390,
+        "overflow": 0,
+        "brandGap": 101.171875,
+        "demosGap": null,
+        "right": 14
+      },
+      {
+        "width": 430,
+        "overflow": 0,
+        "brandGap": 87.171875,
+        "demosGap": null,
+        "right": 14
+      },
+      {
+        "width": 600,
+        "overflow": 0,
+        "brandGap": 201.171875,
+        "demosGap": null,
+        "right": 14
+      },
+      {
+        "width": 851,
+        "overflow": 0,
+        "brandGap": 403.625,
+        "demosGap": 38.671875,
+        "right": 25.515625
+      },
+      {
+        "width": 960,
+        "overflow": 0,
+        "brandGap": 506.0625,
+        "demosGap": 96.4375,
+        "right": 28.796875
+      },
+      {
+        "width": 1101,
+        "overflow": 0,
+        "brandGap": 545.703125,
+        "demosGap": 63.609375,
+        "right": 33.015625
+      },
+      {
+        "width": 1171,
+        "overflow": 0,
+        "brandGap": 576.484375,
+        "demosGap": 61.5,
+        "right": 35.125
+      },
+      {
+        "width": 1440,
+        "overflow": 0,
+        "brandGap": 829.359375,
+        "demosGap": 187.9375,
+        "right": 43.1875
+      }
+    ],
+    "errors": [],
+    "transitions": 8
+  }
+}

@@ -1,0 +1,38 @@
+# Validation · 验证报告
+
+[Engine isolation](validation/standalone.json) · [Numerical and interaction checks](validation/summary.json) · [Frame intervals](validation/studio-load.json)
+
+The suite ran on Windows with Node 24.19.0, Chrome 159.0.8154.110 and an RTX 3070 Ti Laptop GPU via ANGLE D3D11. Headless Chrome used GPU acceleration with the browser blocklist bypassed. This is one desktop measurement. Test other browsers, GPUs and display densities separately.
+
+## Reproduce
+
+Install Chrome and Node 22.12 or later. Set `CHROME_PATH` if Chrome is outside the default Windows location. Run from the project root.
+
+```sh
+npm ci
+npm run test:all
+npm run audit:release
+```
+
+The full suite exited with status 0. Tests use temporary loopback servers. Keep `STUDIO_URL` unset to exercise the bundled studio. Fresh diagnostics and screenshots go to `test-results/`. The three compact JSON files linked above record the measured run. No Git checkout is required.
+
+| Check | Observation |
+|---|---|
+| Standalone import | Served the engine at /ink/ with no studio access. Loaded 9 ES modules and 16 shaders. FP16 and FP32 each drew ink, water and a stroke, advanced 36 steps, rendered all five views and restored blank paper with no GL errors |
+| Documentation | The two quick starts match. Both the split-view example and the engine stroke example rendered in Chrome |
+| Water | Four 600-step runs. Zero fault pixels and a maximum sampled relative drift of 6.58 × 10⁻⁷ |
+| Transport | Tested edge evaporation, filtering, uniform paper and rotated fibres. The hemp spread ratio changed from 1.56 to 0.62 under rotation. Fixed pigment loss on rewetting was zero |
+| Brush | 600 frames. Peak sampled relative pigment error was 1.23 × 10⁻⁷ in mixed precision and 1.80 × 10⁻⁷ in FP32 |
+| Mouse | The corresponding errors were 6.48 × 10⁻⁹ and 3.82 × 10⁻⁹. All 14 release cases preserved the visible footprint. Jitter, pauses, corners and 150–200 ms wrist sweeps passed |
+| Studio | Checked panel layout at 430, 600 and 1440 px, ten header widths, eight sound toggle transitions, friction envelopes, takeover, sharing and 2048² PNG export. No captured page errors |
+| Load | 985 draws and 1080 physical iterations in 6005.5 ms. 164.02 draws/s, P95 6.2 ms, P99 6.4 ms, one interval over 20 ms with a maximum of 24.2 ms |
+
+The [load test](../tests/studio-load.mjs) uses a 1600 × 1000 viewport and 776² backing buffer, a 1024² simulation, three substeps, 77.53% initial wet coverage, synthetic mouse strokes, a fibre split at 47%, paper friction on and music off. The timing includes browser scheduling.
+
+## 素材与复测
+
+在根目录运行 `npm run showcase` 重绘[封面](showcase/cover.png)、[画室](showcase/studio.png)、[矩阵](showcase/matrix.png)、[显微图](showcase/microscope.png)和[分屏](showcase/lab.png)。运行 `npm run showcase -- --motion` 以 FFmpeg 编码[十秒动图](showcase/ink.gif)。这两条命令会覆盖对应的宣传文件。
+
+动图前六秒取自洒金墨环与落印轨迹，后四秒切换到独立朱砂滴墨的流场和纤维视图。模拟按固定时钟推进，动图以 20 FPS 编码，与上表中的实时绘制帧率分开计量。笔迹与纸张来自引擎，标题和分屏线由 Canvas 2D 排版。
+
+测试使用数值输入夹具。笔心厚度、边界形态和运动连续性使用客观阈值判定，不能替代对实际手写体验的评价。

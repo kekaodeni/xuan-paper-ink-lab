@@ -1,0 +1,71 @@
+{
+  "chrome": "Chrome/159.0.8154.110",
+  "papers": [
+    "raw-xuan",
+    "half-sized",
+    "sized-alum",
+    "hemp-bark",
+    "gold-flecked"
+  ],
+  "pigments": [
+    "pine-soot",
+    "oil-soot",
+    "indigo",
+    "ochre",
+    "cinnabar"
+  ],
+  "rows": [
+    {
+      "precision": "fp16",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti Laptop GPU (0x000024E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dry": 235,
+      "ink": 35,
+      "stroke": 26,
+      "rho": 1.0396252870559692,
+      "ticks": 36,
+      "frames": 7,
+      "cleared": 235,
+      "error": 0
+    },
+    {
+      "precision": "fp32",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti Laptop GPU (0x000024E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dry": 235,
+      "ink": 35,
+      "stroke": 26,
+      "rho": 1.0396226644515991,
+      "ticks": 36,
+      "frames": 7,
+      "cleared": 235,
+      "error": 0
+    }
+  ],
+  "files": [
+    "/ink/brush-physics.mjs",
+    "/ink/gpu.mjs",
+    "/ink/index.mjs",
+    "/ink/ink.mjs",
+    "/ink/lbm-solver.mjs",
+    "/ink/mouse-nib.mjs",
+    "/ink/optical-render.mjs",
+    "/ink/paper-gen.mjs",
+    "/ink/presets.mjs",
+    "/ink/shaders/active.glsl",
+    "/ink/shaders/advect-pigment.glsl",
+    "/ink/shaders/archive.glsl",
+    "/ink/shaders/brush-deposit.glsl",
+    "/ink/shaders/brush-vertex.glsl",
+    "/ink/shaders/evaporate-fix.glsl",
+    "/ink/shaders/fiber.glsl",
+    "/ink/shaders/inspect.glsl",
+    "/ink/shaders/lbm-collide-stream.glsl",
+    "/ink/shaders/leaf-vertex.glsl",
+    "/ink/shaders/leaf.glsl",
+    "/ink/shaders/paper-grid.glsl",
+    "/ink/shaders/paper.glsl",
+    "/ink/shaders/render-km.glsl",
+    "/ink/shaders/sample.glsl",
+    "/ink/shaders/surface.glsl"
+  ],
+  "errors": []
+}

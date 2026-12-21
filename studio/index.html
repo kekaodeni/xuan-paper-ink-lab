@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨理 · Xuan Paper Ink Lab</title>
+<link rel="stylesheet" href="/studio/style.css"></head>
+<body>
+<header>
+<div class="brand"><b>墨理</b><em>宣</em><small>XUAN PAPER<br>INK LAB</small></div>
+<div id="demos" aria-label="实时演示"><span data-icon="play">演示</span><button>破墨</button><button>劲竹</button><button>落印</button><button>永字</button></div>
+<div class="actions">
+<button id="music" data-icon="music" aria-label="留白雅乐" title="留白雅乐" aria-pressed="false"></button>
+<button id="sound" data-icon="mute" aria-label="笔纸音效" title="笔纸音效" aria-pressed="false"></button>
+<button id="labButton" data-panel="lab" data-icon="lab">Physics Lab</button>
+<button id="save" data-icon="save" title="导出 2048 × 2048 PNG">导出</button></div>
+</header>
+<main>
+<div id="work">
+<div id="inscription"><b id="poem"></b><span id="subtitle"></span><em>墨<br>理</em></div>
+<section id="frame" aria-busy="true" style="background:#f7efdb">
+<canvas style="visibility:hidden" aria-label="拖动挥毫，滚轮放大，空格拖动平移"></canvas>
+<div id="rule" tabindex="0" role="slider" aria-label="分屏位置" aria-valuemin="0" aria-valuemax="100"><b>‹ ›</b></div>
+<span id="loading" role="status">正在抄纸…</span>
+</section>
+<div id="inks" aria-label="笔腹颜色"></div>
+</div>
+<aside id="lab" hidden>
+<h2>物理剖析 <small>PHYSICS LAB</small><button data-close data-icon="close" aria-label="关闭"></button></h2>
+<div id="labTabs"><button aria-pressed="true">剖析视图</button><button aria-pressed="false">物理参数</button></div>
+<div id="inspection">
+<nav id="views"><button data-view="0"><small>1</small>成画</button><button data-view="1"><small>2</small>纤维</button><button data-view="2"><small>3</small>流场</button><button data-view="3"><small>4</small>三层</button><button data-view="4"><small>5</small>分离</button></nav>
+<p id="caption"></p>
+<label id="compare">分屏对照 <output id="percent"></output><input id="split" type="range" min="0" max="100" value="0"></label>
+<label>显微倍率 <output id="z"></output><input id="zoom" type="range" min="1" max="8" step=".01" value="1"></label>
+<div class="line"><button id="home">全纸</button><button id="micro">8× 显微</button><button id="pan" aria-pressed="false">平移</button></div>
+</div>
+<div id="parameters">
+<h3>物理参数 <button id="defaults">恢复默认</button></h3>
+<label>毛细吸力 <output></output><input id="capillary" type="range" min="0" max="0.45" step="0.01" value="0.18"></label>
+<label>蒸发速率 <output></output><input id="evaporation" type="range" min="0" max="3" step="0.05" value="1"></label>
+<label>纤维阻力 <output></output><input id="resistance" type="range" min="0.25" max="1.75" step="0.05" value="1"></label>
+<label>颗粒权重 <output></output><input id="weight" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+<label>每帧子步 <output id="n"></output><input id="steps" type="range" min="1" max="8" value="3"></label>
+</div>
+<div id="meter">正在生成纸张…</div>
+<button id="share" data-icon="link">复制实验链接</button>
+</aside>
+<aside id="paperPanel" hidden>
+<h2>选纸 <small>PAPER</small><button data-close data-icon="close" aria-label="关闭"></button></h2>
+<div id="papers"></div><p>更换纸张将清空纸面。</p></aside>
+<aside id="brush" hidden>
+<h2>调笔 <small>BRUSH</small><button data-close data-icon="close" aria-label="关闭"></button></h2>
+<label>笔径 <output id="diam"></output><input id="size" type="range" min="3" max="144" value="48"></label>
+<label>含水 <output id="wet"></output><input id="water" type="range" min="0" max="1" step=".01" value=".46"></label>
+<label>墨量 <output id="strength"></output><input id="load" type="range" min=".05" max="2" step=".05" value="1"></label>
+<label>鼠标侧锋 <output id="lean"></output><input id="tilt" type="range" min="-65" max="65" value="0"></label>
+<h3>双色蘸墨 <span id="belly"></span></h3>
+<select aria-label="笔尖蘸色" id="tip"><option value="">单色笔</option></select>
+<div class="line"><select aria-label="供墨模式" id="supply"><option value="continuous">持续供墨</option><option value="finite">真实耗墨</option></select><button id="dip">蘸墨</button></div>
+<p id="stock"></p></aside>
+</main>
+<footer>
+<div id="dock">
+<button id="paperButton" data-panel="paperPanel" data-icon="paper"><span></span></button>
+<button id="brushButton" title="调节笔径、含水、侧锋与双色蘸墨" data-panel="brush" data-icon="brush"><span></span></button>
+<button id="waterButton" data-panel="brush" data-icon="drop"><span></span></button>
+<i></i>
+<button id="again" data-icon="pipette">滴墨</button>
+<button id="dry" data-icon="wind">吹干</button>
+<button id="pause" data-icon="pause"><span>暂停</span></button>
+<i></i>
+<button id="clear" title="清空全部笔迹" data-icon="clear">清空</button>
+</div>
+<div class="foot"><span id="hint"></span><button id="scale" title="恢复全纸"></button></div>
+</footer>
+<div id="toast" role="status"></div>
+<script type="module" src="/studio/studio.mjs"></script></body></html>
