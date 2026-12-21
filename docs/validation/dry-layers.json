@@ -1,0 +1,370 @@
+[
+  {
+    "precision": "fp16",
+    "checks": [
+      {
+        "event": "short down",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short move 1",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short up",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short dry",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long down",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 1",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 2",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 3",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 4",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 5",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 6",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 7",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 8",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 9",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 10",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 11",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 12",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long up",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long dry",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "drop",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "flow",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "return",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      }
+    ],
+    "centers": [
+      [
+        [
+          167,
+          56,
+          40
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          25,
+          30,
+          36
+        ]
+      ],
+      [
+        [
+          167,
+          56,
+          40
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          25,
+          30,
+          36
+        ]
+      ]
+    ],
+    "error": 0
+  },
+  {
+    "precision": "fp32",
+    "checks": [
+      {
+        "event": "short down",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short move 1",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short up",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "short dry",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long down",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 1",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 2",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 3",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 4",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 5",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 6",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 7",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 8",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 9",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 10",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 11",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long move 12",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long up",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "long dry",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "drop",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "flow",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      },
+      {
+        "event": "return",
+        "changed": 0,
+        "max": 0,
+        "zoomChanged": 0
+      }
+    ],
+    "centers": [
+      [
+        [
+          167,
+          56,
+          40
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          25,
+          30,
+          36
+        ]
+      ],
+      [
+        [
+          167,
+          56,
+          40
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          13,
+          11,
+          10
+        ],
+        [
+          25,
+          30,
+          36
+        ]
+      ]
+    ],
+    "error": 0
+  }
+]

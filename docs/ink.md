@@ -25,7 +25,17 @@ T = 2 b t/D
 output = R + T² substrate/(1 − R substrate)
 ```
 
-Before adding new colour, [archive](../engine/shaders/archive.glsl) saves the fixed totals at dry cells. The shader applies the archived deposit, additional fixture, mobile pigment and surface coat in order. Earlier dry glazes collapse into a single set of five masses. Wetness darkens the substrate and controls a bounded highlight derived from film slope and fibre relief. The coefficients use relative units, not spectrometer measurements.
+At the start of a pigmented stroke or drop, the [archive](../engine/shaders/archive.glsl) adds only the increment since the last dry checkpoint. Wet cells keep their previous checkpoint. For a dry stack with front reflectance F, back reflectance B and squared transmittance P, a new symmetric layer (R, T) above it gives
+
+```text
+d = 1 − R F
+F′ = R + T² F / d
+B′ = B + P R / d
+P′ = P T² / d²
+output = F′ + P′ substrate / (1 − B′ substrate)
+```
+
+The transparent state stores (F, B, 1 − P) = (0, 0, 0). Zero mass increments pass through unchanged. Display and archive share this operation. Resolve the dry stack per lattice cell before interpolation, then apply mobile and surface pigments. This keeps a dry boundary stable at fractional zoom and lets paper relief respond to the current view. Wetness darkens the substrate and controls a bounded highlight derived from film slope and fibre relief. The coefficients use relative units, not spectrometer measurements.
 
 ## 验证
 

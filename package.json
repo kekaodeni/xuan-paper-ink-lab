@@ -15,7 +15,8 @@
     "test:mouse": "npm run test:slow && node tests/mouse-studio.mjs && node tests/contact-release.mjs && node tests/brush.mjs --mouse",
     "test:studio": "node tests/layout.mjs && node tests/studio-acceptance.mjs && node tests/studio-load.mjs && node tests/friction.mjs && node tests/music.mjs",
     "test": "npm run test:all",
-    "test:all": "npm run test:standalone && npm run test:examples && npm run test:physics && npm run test:brush && npm run test:mouse && npm run test:studio",
+    "test:layers": "node tests/dry-layers.mjs",
+    "test:all": "npm run test:standalone && npm run test:layers && npm run test:examples && npm run test:physics && npm run test:brush && npm run test:mouse && npm run test:studio",
     "test:pages": "node tests/pages.mjs"
   },
   "devDependencies": {

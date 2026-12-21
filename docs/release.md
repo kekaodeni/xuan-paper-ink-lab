@@ -32,9 +32,17 @@ The full suite exited with status 0. Tests use temporary loopback servers. Keep 
 | Brush | 600 frames. Peak sampled relative pigment error was 1.23 × 10⁻⁷ in mixed precision and 1.80 × 10⁻⁷ in FP32 |
 | Mouse | The corresponding errors were 6.48 × 10⁻⁹ and 3.82 × 10⁻⁹. All 14 release cases preserved the visible footprint. Jitter, pauses, corners and 150–200 ms wrist sweeps passed |
 | Studio | Checked panel layout at 430, 600 and 1440 px, ten header widths, eight sound toggle transitions, friction envelopes, takeover, sharing and 2048² PNG export. No captured page errors |
-| Load | 989 draws and 1080 physical iterations in 6005.5 ms. 164.68 draws/s, P95 6.3 ms, P99 6.5 ms, maximum 12.2 ms |
+| Load | 991 draws and 1083 physical iterations in 6005.6 ms. 165.01 draws/s, P95 6.2 ms, P99 6.3 ms, maximum 6.6 ms |
 
 The [load test](../tests/studio-load.mjs) uses a 1600 × 1000 viewport and 776² backing buffer, a 1024² simulation, three substeps, 77.53% initial wet coverage, synthetic mouse strokes, a fibre split at 47%, paper friction on and music off. The timing includes browser scheduling.
+
+## Dry overpainting · 干墨叠色
+
+Run `npm run test:layers` for the [pixel regression](../tests/dry-layers.mjs) alone. The [results](validation/dry-layers.json) cover oil soot → cinnabar, the reverse order, oil soot → cinnabar → oil soot and indigo → ochre → pine soot. The engine dries each layer before the next application. Each group is checked against its original crop after the other groups are drawn.
+
+At each of 22 checkpoints per precision, compare a 775 × 224 colour crop and a 192 × 192 detail at 8×. Across short and long strokes, release, a drop, flow and switching views, no RGB pixel changed. Opposite two-colour orders kept distinct centre values of (167, 56, 40) and (13, 11, 10) on this device. The test compares within a run, allowing device-specific shading.
+
+在两种精度下，远处短笔和长笔从按下到抬起、滴墨、继续渗流及切换视图后，未触碰的干墨区域均保持原色。已干层的光学归档使用固定大小的 FP32 缓冲，显存用量比原先增加 72 MiB。详见[叠色方程](ink.md)。
 
 ## GitHub Pages
 

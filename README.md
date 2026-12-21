@@ -41,7 +41,7 @@ Press **1–5** for the painting, fibre microscope, velocity, layer channels and
 | Surface film | Exchange water and pigment along links, infiltrate by sizing and evaporate |
 | Pore flow | Stream and relax D2Q9 populations with partial reflection and capillary forcing |
 | Pigment transport | Filter five mobile masses and accumulate immobile deposits in FP32 |
-| Display | Composite grouped deposits, mobile colour and film with finite-layer Kubelka–Munk reflectance, then shade wetness and relief |
+| Display | Composite ordered dry layers, mobile colour and film with finite-layer Kubelka–Munk reflectance, then shade wetness and relief |
 
 The 1024² solver defaults to three substeps per 1/60 s tick. Render once after stepping. Zoom changes the camera. It does not refine the lattice. The model uses relative parameters and experimental closures. Its coefficients are not laboratory measurements or a literal reproduction of any one paper.
 
@@ -77,7 +77,7 @@ One six-second Chrome 159 run on Windows, RTX 3070 Ti Laptop GPU, ANGLE D3D11. H
 
 | Draws | Draw FPS | P95 | P99 | Over 20 ms |
 |---:|---:|---:|---:|---:|
-| 989 | 164.68 | 6.3 ms | 6.5 ms | 0 |
+| 991 | 165.01 | 6.2 ms | 6.3 ms | 0 |
 
 [Frame samples](docs/validation/studio-load.json) · [Regression report](docs/release.md). Performance varies with hardware, active area, precision and substeps. Mobile performance has not been established.
 

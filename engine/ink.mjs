@@ -1,17 +1,16 @@
 import {shader} from './gpu.mjs'
 import {pigments} from './presets.mjs'
 
-export async function inkLayers(g,grid,flow,options){
+export async function inkLayers(g,grid,flow,options,archive){
  const {gl}=g
  const surface=g.program(await shader('surface'))
  const half=options.precision!=='fp32'
  const advect=g.program((await shader('advect-pigment')).replace('#version 300 es','#version 300 es'+(half?'\n#define HALF':'')))
  const scan=g.program(await shader('active'))
- const archive=g.program(await shader('archive'))
  const mask=g.target(64,[gl.RGBA8])
  const rgba=gl.RGBA32F
  const makeFilm=()=>g.target(1024,[rgba,rgba,rgba,gl.RG32F])
- const makeBase=()=>g.target(1024,[rgba,gl.R32F])
+ const makeBase=()=>g.target(1024,[rgba,rgba,rgba,gl.RG32F])
  let base=makeBase(),nextBase=makeBase()
  const makeMass=()=>g.target(1024,[half?gl.RGBA16F:rgba,half?gl.R16F:gl.R32F,rgba,gl.R32F])
  let film=makeFilm(),nextFilm=makeFilm(),mass=makeMass(),nextMass=makeMass()
@@ -45,7 +44,7 @@ export async function inkLayers(g,grid,flow,options){
  function saveBase(){
   if(box){
    g.draw(archive,nextBase,{fixed4:mass.tex[2],fixed5:mass.tex[3],film:film.tex[1],
-    state:flow.current.tex[2],old4:base.tex[0],old5:base.tex[1]})
+    state:flow.current.tex[2],base4:base.tex[0],front:base.tex[1],back:base.tex[2],loss:base.tex[3]})
    ;[base,nextBase]=[nextBase,base]
   }
  }
