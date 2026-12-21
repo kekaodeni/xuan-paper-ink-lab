@@ -7,7 +7,12 @@ export function serve(port=0){
  const server=createServer(async(req,res)=>{
   try{
    let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
-   if(name==='/favicon.ico'){res.writeHead(204);return res.end()} if(['/', '/studio/', '/index.html'].includes(name))name='/studio/index.html'
+   if(name==='/favicon.ico'){res.writeHead(204);return res.end()}
+   if(name==='/'||name==='/index.html'){
+    res.writeHead(302,{Location:'/studio/index.html'+new URL(req.url,'http://localhost').search})
+    return res.end()
+   }
+   if(name==='/studio/')name='/studio/index.html'
    const file=resolve(root,'.'+name)
    if(!file.startsWith(resolve(root)+sep)||!/^\/(studio|engine|tests)\//.test(name))throw Error()
    const body=await readFile(file)
