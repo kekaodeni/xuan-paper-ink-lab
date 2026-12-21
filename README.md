@@ -4,7 +4,7 @@
 
 **Paint on a sheet of simulated Xuan paper. Pull the divider across a wet stroke to see where the water goes.**
 
-[简体中文](README.zh-CN.md) · [Engine API](engine/README.md) · [Validation](docs/release.md) · [Still cover](docs/showcase/cover.png) · [MIT](LICENSE)
+**[Open the live studio](https://kekaodeni.github.io/xuan-paper-ink-lab/)** · [简体中文](README.zh-CN.md) · [Engine API](engine/README.md) · [Validation](docs/release.md) · [Still cover](docs/showcase/cover.png) · [MIT](LICENSE)
 
 A browser studio and a standalone WebGL 2 engine. The studio plays four live brush scores. Take over at any time with a mouse, trackpad or pen. The engine builds the sheet from curved fibres, then moves water and pigment through it separately. No scanned paper, blur-based spread, build step or runtime packages.
 
@@ -12,7 +12,7 @@ A browser studio and a standalone WebGL 2 engine. The studio plays four live bru
 
 From the repository root, run `npm start` with Node.js 20+ and open [the studio](http://127.0.0.1:4179/). No install is needed. A static HTTP server at the project root also works at `/studio/`. Use a browser with WebGL 2, floating-point render targets and four draw buffers.
 
-[Landscape](http://127.0.0.1:4179/?demo=1) · [Bamboo](http://127.0.0.1:4179/?demo=2) · [Gold and seal](http://127.0.0.1:4179/?demo=3) · [永](http://127.0.0.1:4179/?demo=4) · [Blank sheet](http://127.0.0.1:4179/?demo=0)
+[Landscape](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) · [Bamboo](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) · [Gold and seal](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) · [永](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) · [Blank sheet](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0)
 
 ![Mountain washes in the studio](docs/showcase/studio.png)
 
@@ -77,7 +77,7 @@ One six-second Chrome 159 run on Windows, RTX 3070 Ti Laptop GPU, ANGLE D3D11. H
 
 | Draws | Draw FPS | P95 | P99 | Over 20 ms |
 |---:|---:|---:|---:|---:|
-| 985 | 164.02 | 6.2 ms | 6.4 ms | 1 |
+| 989 | 164.68 | 6.3 ms | 6.5 ms | 0 |
 
 [Frame samples](docs/validation/studio-load.json) · [Regression report](docs/release.md). Performance varies with hardware, active area, precision and substeps. Mobile performance has not been established.
 
@@ -88,6 +88,7 @@ Development checks use Node.js 22.12+ and installed Chrome. Set `CHROME_PATH` ou
 ```sh
 npm ci
 npm run test:all
+npm run test:pages
 npm run audit:release
 npm run showcase
 npm run showcase -- --motion

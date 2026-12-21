@@ -4,7 +4,7 @@
 
 **在宣纸上落一笔，拖动分屏线，看清水如何先于墨色渗入纤维。**
 
-[English](README.md) · [引擎 API](engine/README.md) · [验证报告](docs/release.md) · [静态封面](docs/showcase/cover.png) · [MIT](LICENSE)
+**[在线挥毫](https://kekaodeni.github.io/xuan-paper-ink-lab/)** · [English](README.md) · [引擎 API](engine/README.md) · [验证报告](docs/release.md) · [静态封面](docs/showcase/cover.png) · [MIT](LICENSE)
 
 一间浏览器画室，一套可独立使用的 WebGL 2 引擎。四段演示都由真实笔迹轨迹实时驱动，鼠标、触控板和压感笔可以随时接管。引擎从弯曲纤维开始造纸，再分别输运水与颜料。无需扫描纸纹、高斯模糊晕染、构建步骤或运行时第三方包。
 
@@ -12,7 +12,7 @@
 
 使用 Node.js 20+，在仓库根目录运行 `npm start`，打开[本机画室](http://127.0.0.1:4179/)。无需安装依赖。也可以在项目根目录启动静态 HTTP 服务，访问 `/studio/`。浏览器需支持 WebGL 2、浮点渲染目标和四路绘制缓冲。
 
-[破墨](http://127.0.0.1:4179/?demo=1) · [劲竹](http://127.0.0.1:4179/?demo=2) · [落印](http://127.0.0.1:4179/?demo=3) · [永字](http://127.0.0.1:4179/?demo=4) · [空白画纸](http://127.0.0.1:4179/?demo=0)
+[破墨](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) · [劲竹](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) · [落印](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) · [永字](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) · [空白画纸](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0)
 
 ![破墨远岫画室全景](docs/showcase/studio.png)
 
@@ -77,7 +77,7 @@ requestAnimationFrame(frame)
 
 | 绘制帧数 | 绘制 FPS | P95 | P99 | 超过 20 ms |
 |---:|---:|---:|---:|---:|
-| 985 | 164.02 | 6.2 ms | 6.4 ms | 1 |
+| 989 | 164.68 | 6.3 ms | 6.5 ms | 0 |
 
 [逐帧记录](docs/validation/studio-load.json) · [回归报告](docs/release.md)。结果受设备、湿区范围、精度与子步数影响，尚无移动设备性能结论。
 
@@ -88,6 +88,7 @@ requestAnimationFrame(frame)
 ```sh
 npm ci
 npm run test:all
+npm run test:pages
 npm run audit:release
 npm run showcase
 npm run showcase -- --motion

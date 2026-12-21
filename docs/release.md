@@ -1,5 +1,11 @@
 # Validation · 验证报告
 
+**[Live studio · 在线画室](https://kekaodeni.github.io/xuan-paper-ink-lab/)**
+
+[破墨](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) · [劲竹](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) · [落印](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) · [永字](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) · [空白画纸](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0)
+
+Run locally with `npm start` and open [localhost](http://127.0.0.1:4179/).
+
 [Engine isolation](validation/standalone.json) · [Numerical and interaction checks](validation/summary.json) · [Frame intervals](validation/studio-load.json)
 
 The suite ran on Windows with Node 24.19.0, Chrome 159.0.8154.110 and an RTX 3070 Ti Laptop GPU via ANGLE D3D11. Headless Chrome used GPU acceleration with the browser blocklist bypassed. This is one desktop measurement. Test other browsers, GPUs and display densities separately.
@@ -11,10 +17,11 @@ Install Chrome and Node 22.12 or later. Set `CHROME_PATH` if Chrome is outside t
 ```sh
 npm ci
 npm run test:all
+npm run test:pages
 npm run audit:release
 ```
 
-The full suite exited with status 0. Tests use temporary loopback servers. Keep `STUDIO_URL` unset to exercise the bundled studio. Fresh diagnostics and screenshots go to `test-results/`. The three compact JSON files linked above record the measured run. No Git checkout is required.
+The full suite exited with status 0. Tests use temporary loopback servers. Keep `STUDIO_URL` unset to exercise the bundled studio. Fresh diagnostics and screenshots go to `test-results/`. The linked JSON files record the measured run. No Git checkout is required.
 
 | Check | Observation |
 |---|---|
@@ -25,9 +32,17 @@ The full suite exited with status 0. Tests use temporary loopback servers. Keep 
 | Brush | 600 frames. Peak sampled relative pigment error was 1.23 × 10⁻⁷ in mixed precision and 1.80 × 10⁻⁷ in FP32 |
 | Mouse | The corresponding errors were 6.48 × 10⁻⁹ and 3.82 × 10⁻⁹. All 14 release cases preserved the visible footprint. Jitter, pauses, corners and 150–200 ms wrist sweeps passed |
 | Studio | Checked panel layout at 430, 600 and 1440 px, ten header widths, eight sound toggle transitions, friction envelopes, takeover, sharing and 2048² PNG export. No captured page errors |
-| Load | 985 draws and 1080 physical iterations in 6005.5 ms. 164.02 draws/s, P95 6.2 ms, P99 6.4 ms, one interval over 20 ms with a maximum of 24.2 ms |
+| Load | 989 draws and 1080 physical iterations in 6005.5 ms. 164.68 draws/s, P95 6.3 ms, P99 6.5 ms, maximum 12.2 ms |
 
 The [load test](../tests/studio-load.mjs) uses a 1600 × 1000 viewport and 776² backing buffer, a 1024² simulation, three substeps, 77.53% initial wet coverage, synthetic mouse strokes, a fibre split at 47%, paper friction on and music off. The timing includes browser scheduling.
+
+## GitHub Pages
+
+[Browser report](validation/pages.json) · [Test](../tests/pages.mjs)
+
+The Pages check opened all four scores to completion, observed nonzero Web Audio output, changed the split from 55% to 54% and reopened the shared settings at 8×. All 16 shader assets loaded. No failed requests, HTTP errors or JavaScript errors were recorded. Audio was measured inside the browser, before device output. The frame timings above come from the local load test.
+
+By default, `npm run test:pages` serves a local project subpath. To check the live deployment, set `PAGES_URL` to `https://kekaodeni.github.io/xuan-paper-ink-lab/` before running it.
 
 ## 素材与复测
 
