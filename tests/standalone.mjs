@@ -40,7 +40,7 @@ try{
  const results=await page.evaluate(async()=>{
   const {createInkEngine,papers,pigments}=await import('/ink/index.mjs')
   const canvas=document.querySelector('canvas')
-  const rows=[]
+  const rows=[],panorama=[]
   for(const precision of ['fp16','fp32']){
    const e=await createInkEngine(canvas,{precision,substeps:3})
    const gl=canvas.getContext('webgl2')
@@ -64,15 +64,38 @@ try{
    for(let view=1;view<=4;view++)e.render({view,split:.5,zoom:2})
    e.dry();e.clear();e.render()
    rows.push({precision,renderer:e.caps.renderer,dry,ink,stroke,rho,ticks,frames:e.frames,cleared:pixel(340,540),error:gl.getError()})
+   if(e.gridWidth!==1024||e.gridHeight!==1024)throw Error('Default grid is no longer square')
    e.dispose()
+   canvas.width=1792
+   const wide=await createInkEngine(canvas,{precision,gridWidth:1792,paper:'sized-alum',pigment:'oil-soot'})
+   wide.render()
+   const sheet=pixel(1620,318)
+   wide.dropInk(1620,318,33)
+   wide.beginStroke({x:938,y:710,pressure:.35,time:0},{size:45})
+   wide.moveStroke({x:1660,y:710,pressure:.67,time:500})
+   wide.endStroke()
+   const steps=wide.step(.2)
+   wide.render()
+   const wing=pixel(1620,318),cross=pixel(1024,710),tip=pixel(1610,710)
+   const hydration=wide.read(2,'water',[1620,318,1,1])[1]
+   for(let view=1;view<=4;view++)wide.render({view,split:.38,zoom:8,center:[1610,710]})
+   wide.dry();wide.clear();wide.render()
+   panorama.push({precision,steps,sheet,wing,cross,tip,hydration,width:wide.gridWidth,
+    height:wide.gridHeight,blank:pixel(1620,318),error:gl.getError(),storage:wide.textureStorage})
+   wide.dispose()
+   canvas.width=1024
   }
-  return {papers:Object.keys(papers),pigments:Object.keys(pigments),rows}
+  return {papers:Object.keys(papers),pigments:Object.keys(pigments),rows,panorama}
  })
  assert.deepEqual(errors,[])
  assert.equal(results.papers.length,5);assert.equal(results.pigments.length,5)
  for(const r of results.rows){
   assert(r.dry>180&&r.ink<r.dry-40&&r.stroke<r.dry-40&&r.rho>0,JSON.stringify(r))
   assert(r.error===0&&r.cleared===r.dry&&r.frames===7&&r.ticks===36)
+ }
+ for(const r of results.panorama){
+  assert(r.width===1792&&r.height===1024&&r.steps===36)
+  assert(r.sheet>180&&r.sheet===r.blank&&Math.max(r.wing,r.cross,r.tip)<r.sheet-40&&r.hydration>0&&!r.error,JSON.stringify(r))
  }
  const report={chrome:await browser.version(),...results,files:[...files].sort(),errors}
  await writeFile('test-results/standalone.json',JSON.stringify(report,null,2)+'\n')

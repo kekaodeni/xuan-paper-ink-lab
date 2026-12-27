@@ -14,6 +14,7 @@ await browserTest(async page=>{
    raw:[.8,.62,.45,'raw-xuan'],alum:[.8,.62,.45,'sized-alum'],
    gold:[.8,.62,.45,'gold-flecked'],foil:[.8,.62,.45,'gold-flecked',1]
   }
+  for(let i=0;i<=20;i++)profiles['water'+i]=[.8,.62,i/20,'half-sized']
   let ctx
   window.AudioContext=class extends OfflineAudioContext{
    constructor(){super(1,rate,rate);ctx=this}
@@ -51,7 +52,17 @@ await browserTest(async page=>{
  for(const k of ['slow','light','wet'])assert(results[k].rms<results.reference.rms)
  for(const k of ['rough','dry'])assert(results[k].rms>results.reference.rms)
  assert(results.foil.rms<results.gold.rms*.2)
- assert(results.wet.rms<results.reference.rms*.1)
+ // A fully wet tuft should
+ // keep the body audible without bringing the dry treble forward.
+ const sequence=Array.from({length:21},(_,i)=>results['water'+i])
+ const db=x=>20*Math.log10(x.rms)
+ for(let i=1;i<sequence.length;i++){
+  const change=db(sequence[i])-db(sequence[i-1])
+  assert(change<.18&&change> -1.6,'Abrupt water response '+change)
+ }
+ assert(db(sequence[20])>-52&&db(sequence[20])<db(results.reference)-1)
+ assert(sequence[20].brightness<results.reference.brightness&&results.reference.brightness<sequence[0].brightness)
+ assert(results.wet.rms>results.reference.rms*.38)
  assert(results.raw.brightness<results.reference.brightness&&results.reference.brightness<results.alum.brightness)
  await writeFile('test-results/friction.json',JSON.stringify(results,null,2))
 })

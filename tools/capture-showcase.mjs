@@ -1,154 +1,122 @@
+// npm run showcase [-- matrix | microscope]
+// Each plate uses the engine's square reference domain. At 8x the short
+// dimension covers exactly 128 simulation cells. The two microscope views
+// sample the same state before any subsequent physics step.
+import {mkdir,writeFile} from 'node:fs/promises'
 import {browserTest} from './browser.mjs'
-import {mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises'
-import {join} from 'node:path'
-import {tmpdir} from 'node:os'
-import {execFileSync} from 'node:child_process'
+
+const plates=['matrix','microscope']
+const requested=process.argv.slice(2).map(s=>s.replace(/^--/,''))
+if(requested.some(name=>!plates.includes(name)))throw Error('Choose matrix or microscope')
 const out='docs/showcase/'
 await mkdir(out,{recursive:true})
-const dir=await mkdtemp(join(tmpdir(),'ink-frames-'))
-const frames=process.argv.includes('--motion')
-try{
- await browserTest(async page=>{
-  const save=async(name,url)=>{
-   if(!/^(cover|matrix|microscope|\d{3})$/.test(name))throw Error(name)
-   await writeFile(join(/^\d/.test(name)?dir:out,name+'.png'),Buffer.from(url.split(',')[1],'base64'))
-  }
-  await page.exposeFunction('saveAsset',save)
-  await page.evaluate(async frames=>{
-   const {score}=await import('/studio/scores.mjs')
-   const {papers,pigments}=await import('/engine/index.mjs')
-   const e=await create(canvas,{paper:'gold-flecked'})
-   const gl=canvas.getContext('webgl2')
-   const sheet=(w,h)=>{
-    const c=document.createElement('canvas')
-    c.width=w;c.height=h
-    return c.getContext('2d')
-   }
-   function draw(c,w,h,view={},x=0,y=0){
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    e.render(view)
-    c.drawImage(canvas,x,y)
-    if(gl.getError())throw Error('render')
-   }
-   function label(c,s,x,y,font,color='#1c3532'){
-    c.fillStyle=color;c.font=font;c.fillText(s,x,y)
-   }
-   const ivory='#f5eed9',jade='#112826'
-   const send=(c,id)=>window.saveAsset(id,c.canvas.toDataURL())
-   const ring=score(2),shift=p=>({...p,x:p.x+192})
-   const brush={beginStroke:(p,o)=>e.beginStroke(shift(p),o),moveStroke:p=>e.moveStroke(shift(p)),endStroke:()=>e.endStroke()}
-   const hero=sheet(2400,1260),anim=sheet(960,504)
-   function title(c){
-    c.save();c.scale(c.canvas.width/960,c.canvas.width/960)
-    label(c,'墨 理',62,117,'bold 55px KaiTi')
-    c.fillStyle='#aa3929';c.fillRect(213,85,29,33)
-    label(c,'宣',216,110,'23px KaiTi',ivory)
-    label(c,'Xuan Paper',60,228,'64px Georgia')
-    label(c,'Ink Lab',60,297,'64px Georgia')
-    c.fillStyle='#a1402e';c.fillRect(65,357,54,2)
-    label(c,'REAL-TIME INK  /  WEBGL 2',64,401,'bold 14px Consolas')
-    c.restore()
-   }
-   function divide(c,f,title){
-    const x=Math.round(960*f)
-    c.fillStyle=ivory;c.fillRect(x,0,2,504)
-    c.fillStyle=jade;c.fillRect(26,437,287,40)
-    label(c,title,39,462,'bold 15px Consolas',ivory)
-   }
-   const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
-   let idx=0
-   const emit=()=>send(anim,String(idx++).padStart(3,'0'))
-   // Step the actual studio score in 60 Hz time, capture every third tick.
-   for(let i=0;i<360;i++){
-    ring.play(brush,i/60)
-    e.step()
-    if(frames&&i%3===2){
-     const t=i/60
-     const f=1-.33*smooth((t-1.32)/1.4)+.33*smooth((t-3.48)/1.4)
-     draw(anim,960,504,{zoom:960/504,view:2,split:f})
-     title(anim)
-     if(f<.998){anim.fillStyle=ivory;anim.fillRect(Math.round(f*960),0,2,504)}
-     await emit()
-    }
-   }
-   draw(hero,2400,1260,{zoom:2400/1260});title(hero)
-   await send(hero,'cover')
-   console.log('cover')
-   e.clear();e.setPigment('cinnabar');e.dropInk()
-   for(let i=0;i<120;i++){
-    e.step()
-    if(frames&&i%3===2){
-     const f=.72-.4*smooth(i/119)
-     draw(anim,960,504,{zoom:8,view:2,split:f})
-     divide(anim,f,'08×   /   CINNABAR  +  FLOW')
-     await emit()
-    }
-    if(i===59){
-     const c=sheet(2400,1000)
-     c.fillStyle=jade;c.fillRect(0,0,2400,1000)
-     label(c,'洒金宣   /   Gold-flecked Xuan',39,80,'46px Georgia',ivory)
-     label(c,'CINNABAR    +    1.00 s    /    8×',1750,78,'30px Consolas',ivory)
-     ;[0,1,2].forEach((view,j)=>{
-      const x=39+780*j
-      draw(c,762,762,{zoom:8,view},x,124)
-      label(c,['01    Optical reflectance','02    Fibre network','03    Pore velocity'][j],x,953,'32px Georgia',ivory)
-     })
-     await send(c,'microscope')
-    }
-   }
-   if(frames){
-    for(let i=0;i<40;i++){
-     e.advance(3)
-     const f=.32+.35*smooth(i/39)
-     draw(anim,960,504,{view:1,zoom:8,split:f})
-     divide(anim,f,'08×   /   PAPER  +  FIBRES')
-     await emit()
-    }
-   }else{
-    const c=sheet(2360,2350)
-    c.fillStyle=jade;c.fillRect(0,0,2360,2350)
-    label(c,'纸与墨   /   Paper and pigment',54,91,'56px Georgia',ivory)
-    label(c,'R = 30    /    8.00 s    /    SEED 1701',1580,87,'30px Consolas',ivory)
-    const stock=['Raw Xuan','Half-sized','Alum-sized','Hemp bark','Gold-flecked']
-    const inks=['Pine soot','Oil soot','Indigo','Ochre','Cinnabar']
-    for(const [j,p] of Object.keys(papers).entries()){
-     const x=260+j*414
-     e.setPaper(p)
-     label(c,stock[j],x,192,'36px Georgia',ivory)
-     for(const [i,k] of Object.keys(pigments).entries()){
-      const y=230+i*414
-      if(!j){
-       label(c,pigments[k].name,54,y+189,'44px KaiTi',ivory)
-       label(c,inks[i],54,y+242,'31px Georgia','#c7beaa')
-      }
-      e.clear();e.setPigment(k);e.dropInk();e.step(8)
-      draw(c,402,402,{zoom:6},x,y)
-     }
-     console.log(p)
-    }
-    await send(c,'matrix')
-   }
-   e.dispose()
-  },frames)
-  if(frames)return
-  await page.setViewport({width:1600,height:1000,deviceScaleFactor:1.5})
-  for(const lab of [false,true]){
-   await page.goto(new URL(lab?'/?demo=0&paper=gold-flecked&pigment=cinnabar&view=2&zoom=8&split=.55':'/?demo=1',page.url()).href)
-   await page.waitForSelector('#frame[aria-busy=false]')
-   if(lab){
-    await page.click('#again')
-    await new Promise(r=>setTimeout(r,360))
-   }else await page.waitForFunction(()=>parseInt(document.querySelector('#meter').textContent)>1800)
-   await page.click('#pause')
-   await page.mouse.move(2,2)
-   await new Promise(r=>setTimeout(r,2400))
-   await page.screenshot({path:out+(lab?'lab':'studio')+'.png'})
-  }
+await browserTest(async page=>{
+ await page.exposeFunction('savePlate',async(name,data)=>{
+  if(!plates.includes(name)||!data.startsWith('data:image/png;base64,'))throw Error('Unexpected plate')
+  const bytes=Buffer.from(data.split(',')[1],'base64')
+  await writeFile(out+name+'.png',bytes)
+  console.log(name,bytes.readUInt32BE(16),bytes.readUInt32BE(20),bytes.length,'bytes')
  })
- if(frames){
-  const run=(...args)=>execFileSync('ffmpeg',['-v','error','-y','-framerate','20','-i',join(dir,'%03d.png'),...args])
-  const palette=join(dir,'palette.png')
-  run('-vf','palettegen=stats_mode=diff',palette)
-  run('-i',palette,'-lavfi','paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle','-loop','0',out+'ink.gif')
- }
-}finally{await rm(dir,{recursive:true,force:true})}
+ await page.evaluate(async names=>{
+  const {papers,pigments,createInkEngine}=await import('/engine/index.mjs')
+  const seed=1701,radius=30,center=[476,512],ticksPerSecond=60
+  const inks=['Pine soot','Oil soot','Indigo','Ochre','Cinnabar']
+  const stock=['Raw Xuan','Half-sized','Alum-sized','Hemp bark','Gold-flecked']
+  const ivory='#f8f2df',muted='#c1cbbd',vermilion='#de694d'
+  const kai='KaiTi, STKaiti, "Noto Serif CJK SC", serif'
+  const roman='Georgia, "Times New Roman", serif'
+  const mono='Consolas, "Liberation Mono", monospace'
+  const width=2368,margin=64
+  const pause=ms=>new Promise(done=>setTimeout(done,ms))
+  const surface=document.createElement('canvas')
+  const e=await createInkEngine(surface,{seed,gridWidth:1024,substeps:3,
+   paper:names.includes('matrix')?'raw-xuan':'gold-flecked'})
+  const gl=surface.getContext('webgl2')
+  function check(){
+   if(gl.isContextLost()||gl.getError())throw Error('WebGL failure during capture')
+  }
+  async function expose(ink,seconds){
+   e.clear()
+   e.setPigment(ink)
+   e.dropInk(...center,radius,1,1)
+   // Separate exposures preserve both the exact same paper position and
+   // the full mobile water front. Bound the queued work between pauses.
+   for(let frames=Math.round(seconds*ticksPerSecond);frames>0;frames-=30){
+    e.advance(Math.min(frames,30)*e.substeps)
+    gl.finish()
+    check()
+    await pause(60)
+   }
+  }
+  function render(c,x,y,w,h,zoom,view=0){
+   if(surface.width!==w||surface.height!==h){
+    surface.width=w
+    surface.height=h
+   }
+   e.render({zoom,center,view})
+   check()
+   // One source pixel to one output pixel. No filtering or overlays.
+   c.drawImage(surface,x,y)
+  }
+  function text(c,value,x,y,font,color=ivory,align='left'){
+   c.fillStyle=color
+   c.font=font
+   c.textAlign=align
+   c.fillText(value,x,y)
+  }
+  function plate(h,cn,en,meta){
+   const p=document.createElement('canvas')
+   p.width=width
+   p.height=h
+   const c=p.getContext('2d',{alpha:false})
+   c.fillStyle='#132e2b'
+   c.fillRect(0,0,width,h)
+   text(c,cn,margin,103,'64px '+kai)
+   text(c,en,margin+297,100,'48px '+roman)
+   text(c,meta,width-margin,97,'28px '+mono,muted,'right')
+   c.fillStyle='#4b6157'
+   c.fillRect(margin,145,width-2*margin,2)
+   c.fillStyle=vermilion
+   c.fillRect(margin,144,90,4)
+   return c
+  }
+  try{
+   if(names.includes('matrix')){
+    const c=plate(1840,'五纸五墨','Paper and pigment','R = 30    /    2.50 s    /    SEED 1701')
+    const w=388,h=292,gap=10,left=width-margin-5*w-4*gap
+    for(const [j,paper] of Object.keys(papers).entries()){
+     const x=left+j*(w+gap)
+     if(j)e.setPaper(paper)
+     text(c,papers[paper].name,x+w/2,200,'39px '+kai,ivory,'center')
+     text(c,stock[j],x+w/2,244,'32px '+roman,muted,'center')
+     for(const [i,ink] of Object.keys(pigments).entries()){
+      const y=276+i*(h+gap)
+      if(!j){
+       text(c,pigments[ink].name,margin,y+140,'49px '+kai)
+       text(c,inks[i],margin+2,y+191,'34px '+roman,muted)
+      }
+      await expose(ink,2.5)
+      render(c,x,y,w,h,6.75)
+     }
+     console.log('Five exposures on',paper)
+     await pause(260)
+    }
+    await window.savePlate('matrix',c.canvas.toDataURL())
+   }
+   if(names.includes('microscope')){
+    if(names.includes('matrix'))e.setPaper('gold-flecked')
+    // Two large seeded flecks, near (456,534) and (497,495), intercept
+    // opposite edges of the drop. No virtual masks or manual retouching.
+    await expose('cinnabar',1)
+    const c=plate(1280,'朱砂洒金','Cinnabar on gold-flecked Xuan','8×    /    1.00 s    /    SEED 1701')
+    for(const [i,[cn,en]] of [['光学成画','Optical reflectance'],['纸纤维与水墨','Fibres, water and pigment']].entries()){
+     const x=margin+i*1130
+     render(c,x,185,1110,960,8,i)
+     text(c,cn,x,1223,'43px '+kai)
+     text(c,en,x+1110,1220,'36px '+roman,muted,'right')
+    }
+    await window.savePlate('microscope',c.canvas.toDataURL())
+   }
+  }finally{e.dispose()}
+ },requested.length?requested:plates)
+})

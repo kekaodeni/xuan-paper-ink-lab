@@ -79,7 +79,7 @@ await browserTest(async page=>{
  await page.waitForFunction(()=>window.png)
  const png=await page.evaluate(()=>window.png)
  console.log(png)
- assert.deepEqual(png.slice(0,3),['image/png',2048,2048])
+ assert.deepEqual(png.slice(0,3),['image/png',3584,2048])
  assert(png[3]>190&&png[4]<125)
  await wait(2500)
  await page.click('#home')
@@ -99,7 +99,7 @@ await browserTest(async page=>{
     const a=rect('canvas'),b=rect('aside:not([hidden])'),p=rect('#inks')
     return [document.documentElement.scrollWidth<=innerWidth,
      a.right<=b.left||a.bottom<=b.top,p.right<=b.left||p.bottom<=b.top,
-     a.width===a.height,rect('#dock').right<=innerWidth]
+     Math.abs(a.width-a.height*1.75)<.05,rect('#dock').right<=innerWidth]
    })
    assert(layout.every(Boolean),JSON.stringify({width,panel,layout}))
   }

@@ -1,338 +1,300 @@
 {
+  "version": "2.0.0",
   "node": "v24.19.0",
-  "chrome": "Chrome/159.0.8154.110",
+  "chrome": "Chrome/159.0.8154.113",
   "water": [
     {
-      "paper": "raw-xuan",
       "precision": "fp16",
+      "paper": "raw-xuan",
       "uniform": false,
+      "faults": 0,
       "steps": 600,
-      "faultPixels": 0,
-      "maxDrift": 2.3219645783889575e-7
+      "maxRelativeDrift": 1.0164717467731066e-7
     },
     {
+      "precision": "fp16",
       "paper": "sized-alum",
-      "precision": "fp16",
       "uniform": false,
+      "faults": 0,
       "steps": 600,
-      "faultPixels": 0,
-      "maxDrift": 1.417971028372378e-7
+      "maxRelativeDrift": 3.834624506815487e-8
     },
     {
-      "paper": "raw-xuan",
       "precision": "fp32",
+      "paper": "raw-xuan",
       "uniform": false,
+      "faults": 0,
       "steps": 600,
-      "faultPixels": 0,
-      "maxDrift": 2.7486448961333565e-7
+      "maxRelativeDrift": 2.4409847698692033e-8
     },
     {
-      "paper": "raw-xuan",
       "precision": "fp16",
+      "paper": "raw-xuan",
       "uniform": true,
+      "faults": 0,
       "steps": 600,
-      "faultPixels": 0,
-      "maxDrift": 6.575730120417234e-7
+      "maxRelativeDrift": 6.178725628913639e-7
     }
   ],
-  "brush": {
-    "brush-fp16": {
-      "draws": 600,
-      "maxRelativeError": 1.2262834464178771e-7,
-      "glError": 0
+  "square": [
+    {
+      "precision": "fp16",
+      "frames": [
+        {
+          "step": 180,
+          "drift": [
+            6.349694103846559e-10,
+            4.933449870847539e-9,
+            4.844373124868184e-9,
+            3.1530935640233793e-9,
+            6.2188754146319525e-9
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 600,
+          "drift": [
+            3.3591366355167906e-9,
+            7.764866527537606e-9,
+            4.569056688552564e-9,
+            1.1714222925007789e-8,
+            1.670666871511628e-8
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 1440,
+          "drift": [
+            4.980851231461969e-8,
+            6.599685586916593e-8,
+            3.014322058625396e-8,
+            5.725126839273287e-8,
+            1.2265216819962177e-7
+          ],
+          "invalid": 0
+        }
+      ],
+      "maxRelativeDrift": 1.2265216819962177e-7,
+      "fixtureDelta": 0
     },
-    "brush-fp32": {
-      "draws": 600,
-      "maxRelativeError": 1.7960078259165084e-7,
-      "glError": 0
-    },
-    "mouse-physics-fp16": {
-      "draws": 600,
-      "maxRelativeError": 6.484105864012827e-9,
-      "glError": 0
-    },
-    "mouse-physics-fp32": {
-      "draws": 600,
-      "maxRelativeError": 3.822005036507676e-9,
-      "glError": 0
+    {
+      "precision": "fp32",
+      "frames": [
+        {
+          "step": 180,
+          "drift": [
+            2.6334749936296475e-9,
+            4.1179554211012714e-9,
+            4.367649797387685e-9,
+            1.008603955909848e-8,
+            5.3951842993171795e-9
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 600,
+          "drift": [
+            6.995363177608738e-10,
+            4.898015759646768e-8,
+            5.498314026297635e-9,
+            1.3749532734586012e-8,
+            5.393540947196129e-9
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 1440,
+          "drift": [
+            8.421369179778537e-8,
+            2.2911452535190335e-7,
+            6.515229455938965e-8,
+            1.2908477298179122e-7,
+            1.1825804258069894e-7
+          ],
+          "invalid": 0
+        }
+      ],
+      "maxRelativeDrift": 2.2911452535190335e-7,
+      "fixtureDelta": 0
     }
-  },
-  "inkAt1440": {
+  ],
+  "wide": [
+    {
+      "precision": "fp16",
+      "frames": [
+        {
+          "step": 180,
+          "drift": [
+            6.3303617903187615e-9,
+            2.4597339720600075e-9,
+            4.976210554730187e-9,
+            5.805349534426796e-10,
+            2.2121926512852497e-10
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 600,
+          "drift": [
+            6.871184288215204e-9,
+            1.3838316048619959e-9,
+            8.549404961755158e-9,
+            1.594788967551608e-9,
+            7.631340004365939e-11
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 1440,
+          "drift": [
+            3.8635097565631327e-8,
+            6.55455775211422e-8,
+            2.9439863213909234e-8,
+            7.556118775120524e-8,
+            1.1989205439544293e-7
+          ],
+          "invalid": 0
+        }
+      ],
+      "maxRelativeDrift": 1.1989205439544293e-7,
+      "fixtureDelta": 0
+    },
+    {
+      "precision": "fp32",
+      "frames": [
+        {
+          "step": 180,
+          "drift": [
+            4.010801912812667e-9,
+            4.7922887880247345e-9,
+            5.7887583615467975e-9,
+            1.1569734059690973e-9,
+            1.938784910393565e-9
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 600,
+          "drift": [
+            3.634954337528029e-9,
+            3.621718713819888e-8,
+            3.752544497359622e-9,
+            4.0755520736013295e-8,
+            8.1204509783106e-9
+          ],
+          "invalid": 0
+        },
+        {
+          "step": 1440,
+          "drift": [
+            1.122173434175977e-7,
+            2.2760179874126152e-7,
+            1.0208877931905391e-7,
+            1.4484444088580517e-7,
+            1.2884521560785345e-7
+          ],
+          "invalid": 0
+        }
+      ],
+      "maxRelativeDrift": 2.2760179874126152e-7,
+      "fixtureDelta": 0
+    }
+  ],
+  "wideRemoteDelta": 0,
+  "ablation": {
     "raw": {
-      "pigmentRadius": 45.230273473672725,
-      "cv": 0.05768422213445355,
-      "rx": 1.1607204685360768,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 1.2523757440203307
-    },
-    "noEdge": {
-      "pigmentRadius": 44.70290220401622,
-      "cv": 0.05577144077155281,
-      "rx": 1.1408091196547099,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 0.6229683581883736
-    },
-    "noFilter": {
-      "pigmentRadius": 50.2762250590225,
-      "cv": 0.06871859183335358,
-      "rx": 1.1833168442370419,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 2.022772833382712
+      "frontGap540": 2.0396069937877996,
+      "boundaryCV": 0.04476510518250677,
+      "edgeRatio": 1.1309260395485285,
+      "aspect": 1.0335931213087945,
+      "foilLeak": 0,
+      "pigmentRadius": 46.82773543446377
     },
     "uniform": {
-      "pigmentRadius": 46.26698590340625,
-      "cv": 0.004758479353900569,
-      "rx": 0.9999850046735405,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 1.2402592235942143
+      "frontGap540": 3.8553740718708838,
+      "boundaryCV": 0.004551752974924118,
+      "edgeRatio": 1.1112943108099187,
+      "aspect": 1.0000114974541052,
+      "foilLeak": 0,
+      "pigmentRadius": 45.078712419470456
     },
-    "half": {
-      "pigmentRadius": 35.188427888369006,
-      "cv": 0.016674544077052118,
-      "rx": 1.043936091424149,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 0.849422309351782
+    "noEdge": {
+      "frontGap540": 3.241412495746175,
+      "boundaryCV": 0.04198274988108358,
+      "edgeRatio": 0.6792330028386288,
+      "aspect": 1.03581383615622,
+      "foilLeak": 0,
+      "pigmentRadius": 46.49346660633215
     },
-    "sized": {
-      "pigmentRadius": 31.483598675760117,
-      "cv": 0.00999897276019444,
-      "rx": 1.0005246472266986,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 0.5925213979002056
+    "noFilter": {
+      "frontGap540": -3.8969822239025973,
+      "boundaryCV": 0.04753692133056221,
+      "edgeRatio": 2.2325441972077376,
+      "aspect": 1.025255318839646,
+      "foilLeak": 0,
+      "pigmentRadius": 52.672468785675115
     },
     "hemp": {
-      "pigmentRadius": 40.96498163017951,
-      "cv": 0.16852371445236886,
-      "rx": 1.5589897960163464,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 0.6650891732278106
+      "frontGap540": 3.064087319956734,
+      "boundaryCV": 0.15062650105635564,
+      "edgeRatio": 0.845686175182668,
+      "aspect": 1.5374429006051238,
+      "foilLeak": 0,
+      "pigmentRadius": 43.03402047005711
     },
     "rotated": {
-      "pigmentRadius": 41.247622254529546,
-      "cv": 0.18927346239968826,
-      "rx": 0.6232226441763782,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 0.7251469216888894
+      "frontGap540": 3.056673393344269,
+      "boundaryCV": 0.14944161444058912,
+      "edgeRatio": 0.828887063422837,
+      "aspect": 0.6503745889318768,
+      "foilLeak": 0,
+      "pigmentRadius": 43.03771866285988
     },
     "gold": {
-      "pigmentRadius": 43.096846588612706,
-      "cv": 0.06338428370051219,
-      "rx": 1.1963332714302854,
-      "leak": 0,
-      "errors": 0,
-      "edgeRatio": 1.2093189235027955
+      "frontGap540": 1.8868135927285365,
+      "boundaryCV": 0.05782460706930088,
+      "edgeRatio": 1.0753456541794109,
+      "aspect": 1.0710118026956228,
+      "foilLeak": 0,
+      "pigmentRadius": 44.930182485469615
+    },
+    "half": {
+      "frontGap540": 1.8283363972471562,
+      "boundaryCV": 0.015677847922917033,
+      "edgeRatio": 1.0258615120729186,
+      "aspect": 1.0130658030834698,
+      "foilLeak": 0,
+      "pigmentRadius": 36.08167726827155
+    },
+    "sized": {
+      "frontGap540": -1.3944334368178453,
+      "boundaryCV": 0.010312367394988798,
+      "edgeRatio": 0.5784824667966381,
+      "aspect": 1.0000650301433942,
+      "foilLeak": 0,
+      "pigmentRadius": 31.518965001719373
     }
   },
-  "dryLoss": 0,
-  "release": {
-    "cases": 14,
-    "changed": 0
-  },
-  "horizontal": [
-    0.8333333333333334,
-    0.7435897435897436,
-    0.8095238095238095,
-    0.8,
-    0.9047619047619048,
-    0.7380952380952381,
-    0.8095238095238095,
-    0.8048780487804879
-  ],
-  "wrist": [
-    {
-      "ms": 200,
-      "body": 47,
-      "tip": 8
+  "rewet": {
+    "reference": {
+      "total": 1276.0494344569888,
+      "inside": 183.87963345779167,
+      "overlap": 77.8955015167594,
+      "free": 0
     },
-    {
-      "ms": 175,
-      "body": 46,
-      "tip": 8
+    "wet": {
+      "total": 1276.0494604402747,
+      "inside": 48.54438167018816,
+      "overlap": 28.197242580354214,
+      "free": 0
     },
-    {
-      "ms": 150,
-      "body": 45,
-      "tip": 8
-    }
-  ],
-  "slow": [
-    {
-      "i": 0,
-      "avg": 51.990671641791046,
-      "cv": 0.022796922066356657,
-      "coverageCV": 0.04699947143222376,
-      "bulb": 1.0127084988085782
+    "dry": {
+      "total": 1276.0494344569888,
+      "inside": 183.87963345779167,
+      "overlap": 77.8955015167594,
+      "free": 0
     },
-    {
-      "i": 1,
-      "avg": 46.56024096385542,
-      "cv": 0.014900388003600197,
-      "coverageCV": 0.014900388003600197,
-      "bulb": 1.0026737967914439
-    },
-    {
-      "i": 2,
-      "avg": 40.453061224489794,
-      "cv": 0.04192478518820267,
-      "coverageCV": 0.04192478518820267,
-      "bulb": 0.9771986970684038
-    },
-    {
-      "i": 3,
-      "avg": 40.57676348547718,
-      "cv": 0.06759158024093254,
-      "coverageCV": 0.06759158024093254,
-      "bulb": 1.0148107515085025
-    },
-    {
-      "i": 4,
-      "avg": 46.94859813084112,
-      "cv": 0.00533681959528397,
-      "coverageCV": 0.00533681959528397,
-      "bulb": 0.9825327510917031
-    }
-  ],
-  "studio": {
-    "audio": {
-      "peak": 0.021524839103221893,
-      "tail": 0
-    },
-    "goldPeak": 0.007051033899188042,
-    "png": [
-      "image/png",
-      2048,
-      2048,
-      242,
-      14
-    ],
-    "errors": []
-  },
-  "layout": [
-    {
-      "width": 1440,
-      "scrollY": 0,
-      "xOverflow": 0,
-      "yOverflow": 0,
-      "labOverflow": 0,
-      "top": 93.5,
-      "bottom": 743.078125,
-      "footer": 791,
-      "split": true,
-      "share": true,
-      "steps": true,
-      "hint": "拖动挥毫　 ·　 Shift 清水　 ·　 滚轮缩放　 ·　 空格平移"
-    },
-    {
-      "width": 430,
-      "scrollY": 0,
-      "xOverflow": 0,
-      "yOverflow": 0,
-      "labOverflow": 0,
-      "top": 108,
-      "bottom": 720,
-      "footer": 735,
-      "split": true,
-      "share": true,
-      "steps": false,
-      "hint": "落笔挥毫　·　调笔可双色蘸墨"
-    },
-    {
-      "width": 600,
-      "scrollY": 0,
-      "xOverflow": 0,
-      "yOverflow": 0,
-      "labOverflow": 0,
-      "top": 108,
-      "bottom": 720,
-      "footer": 735,
-      "split": true,
-      "share": true,
-      "steps": false,
-      "hint": "落笔挥毫　·　调笔可双色蘸墨"
-    }
-  ],
-  "music": {
-    "rows": [
-      {
-        "width": 320,
-        "overflow": 0,
-        "brandGap": 31.171875,
-        "demosGap": null,
-        "right": 14
-      },
-      {
-        "width": 360,
-        "overflow": 0,
-        "brandGap": 71.171875,
-        "demosGap": null,
-        "right": 14
-      },
-      {
-        "width": 390,
-        "overflow": 0,
-        "brandGap": 101.171875,
-        "demosGap": null,
-        "right": 14
-      },
-      {
-        "width": 430,
-        "overflow": 0,
-        "brandGap": 87.171875,
-        "demosGap": null,
-        "right": 14
-      },
-      {
-        "width": 600,
-        "overflow": 0,
-        "brandGap": 201.171875,
-        "demosGap": null,
-        "right": 14
-      },
-      {
-        "width": 851,
-        "overflow": 0,
-        "brandGap": 403.625,
-        "demosGap": 38.671875,
-        "right": 25.515625
-      },
-      {
-        "width": 960,
-        "overflow": 0,
-        "brandGap": 506.0625,
-        "demosGap": 96.4375,
-        "right": 28.796875
-      },
-      {
-        "width": 1101,
-        "overflow": 0,
-        "brandGap": 545.703125,
-        "demosGap": 63.609375,
-        "right": 33.015625
-      },
-      {
-        "width": 1171,
-        "overflow": 0,
-        "brandGap": 576.484375,
-        "demosGap": 61.5,
-        "right": 35.125
-      },
-      {
-        "width": 1440,
-        "overflow": 0,
-        "brandGap": 829.359375,
-        "demosGap": 187.9375,
-        "right": 43.1875
-      }
-    ],
-    "errors": [],
-    "transitions": 8
+    "wetLoss": 0.6380119258326167,
+    "dryLoss": 0
   }
 }

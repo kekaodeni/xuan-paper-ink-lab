@@ -18,7 +18,7 @@ vec4 props(ivec2 p){
  a.y=min(1.,a.y*resistance);
  return mix(a,vec4(.3,.36,1.,a.w),uniformSheet);
 }
-float threshold(vec4 a){return .006+.52*a.y*a.y*a.y+.018*a.w;}
+float threshold(vec4 a){return .005+.67*a.y*a.y*a.y+.018*a.w;}
 vec4 round16(vec4 a){
 #ifdef HALF
  return vec4(unpackHalf2x16(packHalf2x16(a.xy)),unpackHalf2x16(packHalf2x16(a.zw)));
@@ -33,7 +33,7 @@ void main(){
  // Inspect exact neighboring cells only. Empty blocks cannot receive mass.
  if(m.y==0.&&texelFetch(film,x,0).z==0.){
   float adjacent=0.;
-  for(int i=0;i<8;i++)adjacent+=texelFetch(state,clamp(x+E[i],ivec2(0),ivec2(1023)),0).y;
+  for(int i=0;i<8;i++)adjacent+=texelFetch(state,clamp(x+E[i],ivec2(0),LAST_CELL),0).y;
   if(adjacent==0.){A=vec4(0);D=vec4(0);M=vec4(0);return;}
  }
 #endif
@@ -61,7 +61,7 @@ void main(){
   vec2 e=vec2(E[i]);
   int j=(i+2)%4;
   float back=i<4?a[j]:d[j], value=back;
-  if(all(equal(y,clamp(y,ivec2(0),ivec2(1023))))){
+  if(all(equal(y,clamp(y,ivec2(0),LAST_CELL)))){
    float rho=texelFetch(state,y,0).y;
    if(rho>0.||m.y>0.){
     vec4 c=props(y);
@@ -72,20 +72,29 @@ void main(){
     float align=dot(pair,vec2(e.x*e.x-e.y*e.y,e.x*e.y))*(1.-uniformSheet);
     // Filled pores connect across the local fiber direction.
     float filled=smoothstep(.11,.65,h+l);
-    float porous=(1.-.5*(b.y+c.y))*(1.+.94*align);
-    float T=gate*(1.-max(b.w,c.w))*mix(clamp(porous,0.,1.),.72,.76*filled);
+    // In series the narrowest throat dominates resistance. Reduce the
+    // sensitivity to orientation as pressure fills the surrounding voids.
+    float neck=mix(.5*(b.y+c.y),max(b.y,c.y),.61);
+    float porous=(1.-neck)*(1.+1.19*align);
+    float T=gate*(1.-max(b.w,c.w))*mix(clamp(porous,0.,1.),.72,.52*filled);
 #ifdef INK
     vec4 link=.5*(net+mix(texelFetch(network,y,0),vec4(0.,0.,.65,.4),uniformSheet));
     float free=pow(1.-max(b.w,c.w),1.65);
     vec2 tensor=link.xy/max(.32,length(link.xy));
     float along=dot(tensor,vec2(e.x*e.x-e.y*e.y,e.x*e.y));
-    float patency=mix(1.,clamp(.025+1.08*link.z+.63*align,.035,1.),free);
+    float patency=mix(1.,clamp(.026+1.04*link.z+.54*align+.29*along,.035,1.),free);
     float entry=mix(1.25,.075+.96*(1.-patency),free);
     float access=smoothstep(0.,entry*(threshold(b)+threshold(c)),h+l);
     float conduct=clamp(.82+.38*align-.32*(b.y+c.y)+.48*link.z,.08,1.);
     T=access*(1.-max(b.w,c.w))*mix(mix(clamp(porous,0.,1.),.72,.76*filled),conduct,free);
-    T*=mix(1.,patency,.87*(1.-filled));
+    T*=mix(1.,patency,.92*(1.-.84*filled));
     T=clamp(T*max(.018,1.+anisotropy*1.25*along),0.,1.);
+    // Dry-edge access follows aligned capillary grooves on each pair of
+    // crossing fibres. In a filled pore, bulk pressure takes over.
+    float filament=smoothstep(.11,.74,.81*align+.58*along);
+    float edge=free*(1.-smoothstep(.035,.3,l+h));
+    float capillaryLink=filament*smoothstep(.003,.054,l+h)*(.25+.69*link.z);
+    T=mix(T,max(T,capillaryLink),.79*edge);
     float contact=max(0.,h-l)/(h+.02);
     float weight=i<4?1./3.:1./12.;
     exposed+=weight*contact;

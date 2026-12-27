@@ -1,5 +1,6 @@
 *{box-sizing:border-box}
-:root{--ink:#233e38;--seal:#aa402b;--line:#283d311f;--white:#fffcf5;--serif:KaiTi,STKaiti,SimSun,serif}
+:root[data-square]{--aspect:1}
+:root{--aspect:1.75;--ink:#233e38;--seal:#aa402b;--line:#283d311f;--white:#fffcf5;--serif:KaiTi,STKaiti,SimSun,serif}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;color:var(--ink);font:14px "Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse at 47% 40%,#f6f4ed,#e8e6de)}
 [hidden]{display:none!important}
 button,select{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
@@ -31,8 +32,8 @@ small{font:11px/1.4 Georgia,serif;letter-spacing:.15em}
 #labButton{font:15px Georgia;border:1px solid #203e3838}
 main{flex:1;justify-content:center;gap:22px;padding:20px 24px;--side:0px}
 main:has(aside:not([hidden])){--side:332px}
-#work{position:relative;justify-content:center;width:min(calc(100vw - 220px - var(--side)),calc(100dvh - 224px));min-width:300px}
-#frame{width:100%;aspect-ratio:1;position:relative;box-shadow:0 1px 2px #5642211f,0 12px 32px -9px #4e432935,0 35px 60px -40px #45321935}
+#work{position:relative;justify-content:center;width:min(calc(100vw - 220px - var(--side)),calc((100dvh - 224px)*var(--aspect)));min-width:0;flex:none}
+#frame{width:100%;aspect-ratio:var(--aspect);position:relative;box-shadow:0 1px 2px #5642211f,0 12px 32px -9px #4e432935,0 35px 60px -40px #45321935}
 #frame:before,#frame:after{content:"";position:absolute;width:12px;height:12px;border:solid #85765b70;border-width:1px 0 0 1px;left:-7px;top:-7px;pointer-events:none}
 #frame:after{left:auto;top:auto;bottom:-7px;right:-7px;transform:rotate(180deg)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -40,7 +41,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 [aria-busy=false] #loading{display:none}
 #rule{position:absolute;top:0;height:100%;width:24px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;display:none;place-items:center;background:linear-gradient(90deg,transparent 11px,#ffffef 11px 13px,transparent 13px);filter:drop-shadow(0 0 2px #162e2488)}
 #rule b{font:20px Georgia;border-radius:50%;background:var(--white);width:34px;height:34px;text-align:center;line-height:32px;margin-left:-5px}
-#inscription{position:absolute;right:calc(100% + clamp(36px,5vw,96px));top:6%;display:grid;justify-items:center;gap:16px}
+#inscription{position:absolute;right:calc(100% + clamp(30px,4vw,58px));top:6%;display:grid;justify-items:center;gap:16px}
 #poem,#subtitle{writing-mode:vertical-rl;letter-spacing:.26em}
 #poem{font:30px var(--serif)}
 #subtitle{font:14px var(--serif);color:#6a7265}
@@ -51,8 +52,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #inks .active:before{outline:1.5px solid var(--seal);outline-offset:3px}
 #inks .active{color:var(--seal)}
 #inks [data-ink=water]{border-top:1px solid var(--line);border-radius:0}
-main:has(aside:not([hidden])) #work{margin-right:94px}
-aside{width:310px;max-height:calc(100dvh - 224px);min-height:280px;overflow:auto;padding:20px;scrollbar-width:thin}
+main:has(aside:not([hidden])) #work{margin-inline:70px 94px}
+aside{width:310px;flex:none;max-height:calc(100dvh - 224px);min-height:280px;overflow:auto;padding:20px;scrollbar-width:thin}
 h2,h3{margin:0 0 12px;font:21px var(--serif)}
 h2 small{font-size:10px;color:#838576}
 h2 button,h3 button,h3 span{margin-left:auto;font:12px system-ui;padding:4px}
@@ -86,9 +87,10 @@ footer{display:grid;justify-items:center;gap:9px;padding:0 10px 12px}
 #dock i{height:22px;width:1px;background:var(--line);margin:0 6px}
 [data-panel]:after{content:"";border:solid currentColor;border-width:1px 1px 0 0;width:5px;height:5px;transform:rotate(-45deg);opacity:.6}
 #labButton:after{display:none}
+.status{position:relative;display:flex;align-items:center;justify-content:center;height:24px}
 .foot{font-size:12px;color:#65736a;gap:14px}
 #scale{min-height:24px;font:13px Georgia}
-#toast{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:#203831ed;color:white;padding:10px 18px;border-radius:10px;font-size:13px;pointer-events:none}
+#toast{position:absolute;left:calc(100% + 14px);width:max-content;background:#203831ed;color:white;padding:6px 12px;border-radius:8px;font-size:12px;line-height:16px;pointer-events:none}
 #toast:empty{display:none}
 #labTabs{display:none}
 #dock button>*{pointer-events:none}
@@ -103,13 +105,31 @@ footer{display:grid;justify-items:center;gap:9px;padding:0 10px 12px}
  #lab .line,#share{margin-top:7px}
 }
 @media(max-width:1100px){.brand small,#demos span{display:none}#demos{left:44%}#demos button{padding:0 9px}#inscription{right:calc(100% + 29px)}}
+/* Keep the sheet wide on small laptops. The palette moves below it
+   only while a panel is occupying the right margin. */
+@media(min-width:851px) and (max-width:1150px) and (min-height:671px){
+ :root:not([data-square]) main:has(aside:not([hidden])) #work{
+  margin:0;width:min(calc(100vw - 402px),calc((100dvh - 352px)*var(--aspect)));
+  flex-direction:column;gap:15px
+ }
+ :root:not([data-square]) main:has(aside:not([hidden])) #inscription{
+  position:static;display:flex;align-items:center
+ }
+ main:has(aside:not([hidden])) :is(#poem,#subtitle){writing-mode:horizontal-tb;letter-spacing:.15em}
+ main:has(aside:not([hidden])) #poem{font-size:24px}
+ main:has(aside:not([hidden])) #inscription em{display:none}
+ :root:not([data-square]) main:has(aside:not([hidden])) #inks{
+  position:static;flex-direction:row;width:min(100%,400px);gap:0;padding:6px
+ }
+ main:has(aside:not([hidden])) #inks button{flex:1;padding:5px 0;border:0}
+}
 @media(max-width:850px),(max-height:670px){
 header{flex-wrap:wrap;height:auto;padding:10px 14px 4px;gap:6px}
 .brand b{font-size:26px}.actions{gap:5px}.actions button{padding:0 9px}#labButton{font-size:13px}
 #demos{position:static;transform:none;order:3;width:100%;justify-content:center;gap:9px}
 #demos span{display:flex}#demos button{font-size:16px}
 main{flex-direction:column;min-height:0;padding:8px 0;gap:8px}
-#work,main:has(aside:not([hidden])) #work{width:min(calc(100% - 30px),max(180px,100dvh - 320px));min-width:0;margin:0;flex-direction:column;gap:16px}
+#work,main:has(aside:not([hidden])) #work{width:min(calc(100% - 30px),max(180px,calc((100dvh - 320px)*var(--aspect))));min-width:0;margin:0;flex-direction:column;gap:16px}
 #inscription{display:none}
 #inks{position:static;flex-direction:row;padding:4px;gap:0;width:min(calc(100% + 20px),400px)}
 #inks button{flex:1;padding:6px 3px;font-size:12px}
@@ -119,7 +139,7 @@ body{height:100dvh;min-height:0}
 header,footer{flex:none}
 aside{width:min(96%,500px);max-height:100%;min-height:0;overscroll-behavior:contain;padding:12px}
 main:has(aside:not([hidden])) #work{
- width:min(calc(100% - 86px),max(128px,100dvh - 536px));margin-right:58px;flex:none
+ width:min(calc(100% - 86px),calc(max(128px,100dvh - 536px)*var(--aspect)));margin-right:58px;flex:none
 }
 main:has(aside:not([hidden])) #inks{
  position:absolute;left:calc(100% + 10px);width:48px;flex-direction:column;padding:4px 0
@@ -153,20 +173,225 @@ footer{position:relative;min-width:0;grid-template-columns:100%;background:linea
 #dock{width:min(100%,570px);padding:6px 2px;gap:0}
 #dock button{flex:1;height:54px;padding:0;flex-direction:column;gap:5px;font-size:12px}
 #dock i,[data-panel]:after{display:none}
-.foot{font-size:11px;gap:0}
-#toast{bottom:3px;white-space:nowrap}
+.status{max-width:100%;gap:4px;text-wrap:balance;text-align:center}
+.foot{font-size:11px;line-height:13px;gap:0}
+#toast{position:static;padding:2px 6px;font-size:11px;line-height:13px;min-width:98px;border-radius:6px}
 }
 @media(max-height:750px) and (max-width:850px),(max-height:670px){
  main:has(aside:not([hidden])) #inks{display:grid;grid-template-columns:1fr 1fr;width:76px}
  main:has(aside:not([hidden])) #inks button{width:34px}
  main:has(aside:not([hidden])) #work{margin-right:86px}
- #work,main:has(aside:not([hidden])) #work{max-width:calc(100dvh - 310px)}
-main:has(aside:not([hidden])) #work{width:max(112px,100dvh - 536px)}
+ #work,main:has(aside:not([hidden])) #work{max-width:calc((100dvh - 310px)*var(--aspect))}
+main:has(aside:not([hidden])) #work{width:min(calc(100% - 112px),calc(max(112px,100dvh - 536px)*var(--aspect)))}
 main:has(aside:not([hidden])) aside{max-height:calc(100% - max(112px,100dvh - 536px) - 8px)}
+}
+@media(max-width:850px) and (min-height:741px){
+ :root:not([data-square]) main:not(:has(aside:not([hidden]))) #inscription{
+  position:static;display:flex;align-items:center;gap:12px
+ }
+ #poem,#subtitle{writing-mode:horizontal-tb;letter-spacing:.12em}
+ #poem{font-size:24px}
+ #inscription em{display:none}
+ :root:not([data-square]) main:not(:has(aside:not([hidden]))) #work{
+  max-width:calc((100dvh - 372px)*var(--aspect))
+ }
+}
+@media(max-width:850px) and (min-height:788px){
+ :root:not([data-square]) main:has(aside:not([hidden])) #work{
+  width:min(calc(100% - 30px),calc((100dvh - 584px)*var(--aspect)));gap:12px;margin:0
+ }
+ :root:not([data-square]) main:has(aside:not([hidden])) #inks{
+  position:static;display:flex;flex-direction:row;width:min(calc(100% + 14px),400px);padding:4px
+ }
+ :root:not([data-square]) main:has(aside:not([hidden])) #inks button{width:auto;font-size:12px;flex-direction:row;gap:5px}
+ :root:not([data-square]) main:has(aside:not([hidden])) aside{max-height:min(320px,calc(100% - 8px))}
+}
+@media(max-width:400px) and (min-height:788px){
+ :root:not([data-square]) main:has(aside:not([hidden])) #inks button{font-size:0;padding:0;gap:0}
 }
 @media(max-height:515px){
  body{min-height:515px}
  #work,main:has(aside:not([hidden])) #work{max-width:150px}
 }
 @media(max-width:365px){#views button{padding:2px;gap:2px}#lab input{min-width:0}#lab label{min-width:0}#labButton svg,.brand em,#demos span{display:none}#dock button{font-size:11px}}
-@media(prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}#demos button:not(.active){transition-property:background}}
+
+#techniques{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;margin:14px 0 10px;background:#eeeee6;border-radius:9px}
+#techniques button{min-height:30px;height:30px;justify-content:center;font-size:13px;padding:3px 5px;border-radius:6px}
+#techniques [aria-pressed=true]{color:var(--seal);background:var(--white);box-shadow:0 1px 3px #36241115}
+@media(max-width:850px),(max-height:770px){
+ #techniques{margin:6px 0 7px}
+ #brush h3{margin:6px 0 4px;padding-top:6px}
+ #brush label{margin:7px 0}
+ #brush .line{margin-top:7px}
+ #brush select{height:34px}
+ #brush p{margin:4px 0 0}
+}
+@media(max-width:850px),(max-height:670px){
+ #brush:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-content:start;padding:10px 14px}
+ #brush h2{grid-area:1/2;justify-self:end;z-index:1;margin:0;font-size:0;gap:0}
+ #brush h2 small{display:none}
+ #techniques{grid-area:1/1/2/-1;margin:0 40px 6px 0}
+ #brush label{margin:5px 0}
+ #brush input{height:18px;margin:4px 0}
+ #brush #tip,#brush h3,#brush .line,#brush p{grid-column:span 2;min-width:0}
+ #brush h3{font-size:15px;margin:3px 0 7px}
+ #brush .line{margin-top:6px}
+ #brush #stock:empty{display:none}
+}
+@media(max-width:370px),(max-height:710px){
+ #brush{padding-block:6px}
+ #brush label{margin:2px 0}
+ #brush input{height:16px;margin:3px 0}
+ #brush h3{margin:3px 0;padding:4px 0}
+ #brush #techniques{margin-bottom:4px}
+ #brush select,#brush .line button{height:31px;min-height:31px}
+}
+
+/* A phone held along the long edge needs a single header, tools under
+   the sheet and a right-hand inspector with its own scroll boundary. */
+@media(orientation:landscape) and (max-height:670px){
+ body{height:100dvh;min-height:0}
+ header{flex-wrap:nowrap;padding:5px 12px;height:48px;gap:3px}
+ .brand b{font-size:23px}
+ .brand small,.brand em,#demos span,.foot #hint,#inscription{display:none}
+ .actions{gap:0}
+ .actions button,#labButton,#save,#music,#sound{padding:0 7px}
+ #demos{order:0;width:auto;gap:0}
+ #demos button{font-size:15px;padding:0 8px;letter-spacing:0}
+ main{flex-direction:row;gap:14px;padding:9px 14px;--panel:0px;--rail:55px}
+ main:has(aside:not([hidden])){--panel:min(36vw,300px)}
+ #work,main:has(aside:not([hidden])) #work{
+  width:min(calc(100vw - 52px - var(--rail) - var(--panel)),calc((100dvh - 128px)*var(--aspect)));
+  max-width:none;margin:0 var(--rail) 0 0
+ }
+ #inks,main:has(aside:not([hidden])) #inks{
+  position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:4px 1px;left:calc(100% + 11px);width:42px
+ }
+ #inks button,main:has(aside:not([hidden])) #inks button{
+  min-height:32px;width:34px;padding:0;border:0;gap:0;font-size:0
+ }
+ #inks button:before,main:has(aside:not([hidden])) #inks button:before{width:20px;height:20px}
+ aside,main:has(aside:not([hidden])) aside{
+  width:var(--panel);max-height:100%;overflow:auto;flex:none
+ }
+ #lab{padding:5px 9px;gap:4px;height:auto}
+ #labTabs{gap:2px}
+ #labTabs button{font-size:13px;padding:0 6px}
+ #lab input{height:17px;margin:2px 0}
+ #lab .line button,#lab #share{min-height:29px;padding:0 4px}
+ #caption{margin:0;font-size:11px;min-height:0}
+ #lab #meter{font-size:10px}
+ #views button{padding:1px 3px;gap:0;font-size:12px}
+ #views small{font-size:10px}
+ #lab.params #parameters{gap:3px 9px}
+ #lab label{font-size:12px}
+ #lab output{font-size:12px}
+ footer{display:flex;padding:2px 8px 5px;justify-content:center;align-items:center}
+ #dock{width:min(87%,752px);padding:3px 5px}
+ #dock button{height:40px;gap:4px;flex-direction:row}
+ #dock svg{width:16px;height:16px}
+ .status{flex-direction:column;width:122px;flex:none;height:48px;gap:0}
+ #toast{display:grid;align-items:center;min-height:20px;max-width:100%;line-height:12px;padding:0 5px}
+ #scale{padding:0 5px}
+}
+@media(orientation:landscape) and (max-height:670px) and (max-width:735px){
+ .brand{display:none}
+ #labButton svg,#save svg{display:none}
+ main:has(aside:not([hidden])){--panel:244px}
+ #lab h2 button{height:29px;min-height:29px}
+ #dock button{flex-direction:column;gap:0}
+ #brush #techniques button{font-size:11px;padding:0}
+ #brush input,#brush label,select{min-width:0}
+}
+@media(orientation:landscape) and (max-height:345px){
+ main{--rail:79px}
+ #inks,main:has(aside:not([hidden])) #inks{display:grid;grid-template-columns:repeat(2,1fr);width:71px}
+ #lab #caption{display:none}
+ #lab:not(.params) #inspection{gap:3px}
+ #lab .line button{min-height:26px;font-size:11px}
+}
+@media(orientation:portrait) and (max-height:515px){
+ body{min-height:0}
+ main:has(aside:not([hidden])) #work{width:calc((100dvh - 350px)*var(--aspect))}
+ main:has(aside:not([hidden])) aside{max-height:115px}
+}
+
+/* Two short rows are easier to reach than a long column on laptops. */
+@media(min-width:851px) and (min-height:671px) and (max-height:865px){
+ #lab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:10px 15px}
+ #lab h2,#lab h3,#lab label,#lab p,#lab .line,#share{margin:0}
+ #lab h2,#inspection,#parameters{grid-column:1/-1}
+ #lab h2 button,#lab h3 button{min-height:25px}
+ #lab h3{grid-column:1/-1;padding-top:5px}
+ #inspection,#parameters{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+ #views,#lab .line,#caption{grid-column:1/-1}
+ #views button{padding:4px;min-height:40px}
+ #lab p{line-height:17px}
+ #lab input{height:15px;margin:2px 0 0}
+ #lab .line button,#share{min-height:32px}
+ #lab label{min-width:0}
+ #meter{font-size:11px;line-height:14px}
+ #share{font-size:12px}
+}
+@media(max-width:850px),(max-height:670px){
+ #paperPanel{padding:8px 12px}
+ #paperPanel h2{margin-bottom:4px}
+ #papers{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
+ #papers button{font-size:13px;padding:3px 6px;gap:5px;height:43px;min-height:0}
+ #papers button:before{width:22px;height:22px;flex:none}
+ #paperPanel p{margin:4px 0 0}
+}
+@media(max-height:600px){
+ #inspection,#parameters{min-height:0}
+ #brush h2 button{min-height:28px}
+ #brush #techniques button{min-height:26px;height:26px}
+ #lab.params #parameters{row-gap:3px}
+ #lab #caption{display:none}
+ #lab #views button{flex-direction:row;gap:3px}
+ #lab #meter{font-size:10px;line-height:12px}
+ #lab #share{font-size:12px;padding:0 6px}
+ #lab #share svg{display:none}
+ #lab #parameters label{min-width:0}
+ #brush #techniques{margin-bottom:2px}
+ #brush h3{padding-top:2px;margin:0}
+ #brush input{margin:2px 0}
+ #brush .line{margin-top:3px}
+ #brush:not([hidden]){padding-block:4px}
+ #brush #stock{margin-block:0;line-height:14px}
+ #paperPanel h2{font-size:16px}
+ #papers button{font-size:12px;height:38px;padding:1px}
+}
+@media(orientation:landscape) and (max-height:390px){
+ #lab #views button{padding:0;min-height:29px}
+ #lab #views small{display:none}
+ #lab #inspection label{height:36px}
+ #lab #labTabs button,#lab h2 button{min-height:28px}
+ #lab #inspection .line{min-width:0}
+ #lab .line button{padding:0}
+ #lab #home,#lab #micro,#lab #pan{min-height:27px}
+ #brush h2 button{min-height:27px}
+ #brush #techniques button{height:25px;min-height:25px}
+ #brush input{height:13px}
+ #brush h3{font-size:13px}
+ #brush label{font-size:12px}
+ #brush select,#brush #dip{height:27px;min-height:27px}
+}
+@media(max-height:345px){
+ #lab{gap:2px;padding:3px 7px}
+ #lab:not(.params) #inspection{grid-template-columns:1fr 1fr;gap:3px 10px}
+ #lab #inspection label{font-size:11px;min-width:0}
+ #lab #inspection label output{font-size:11px}
+ #lab #labTabs button,#lab h2 button,#lab #share{min-height:24px}
+ #lab .line,#lab #views{grid-column:1/-1}
+ #lab.params #parameters{row-gap:0}
+ #lab input{height:13px;margin:0}
+ #brush:not([hidden]){padding:3px 8px}
+ #brush #tip,#brush .line select,#brush .line #dip{height:24px;min-height:24px}
+ #brush label{margin:1px 0}
+ #brush #stock{font-size:10px;line-height:13px;margin:0}
+ #brush #techniques{margin:0 32px 0 0}
+ #brush select,#brush button{font-size:12px}
+ #paperPanel h2 button{min-height:24px}
+}

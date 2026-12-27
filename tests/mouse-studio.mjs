@@ -7,7 +7,7 @@ await browserTest(async page=>{
  const errors=[]
  page.on('pageerror',err=>errors.push(String(err)))
  await page.setViewport({width:1920,height:1252})
- const url=new URL('/?demo=0&paper=sized-alum&pigment=oil-soot',process.env.STUDIO_URL||page.url())
+ const url=new URL('/?format=square&demo=0&paper=sized-alum&pigment=oil-soot',process.env.STUDIO_URL||page.url())
  await page.goto(url.href)
  const canvas=await page.waitForSelector('#frame[aria-busy=false] canvas',{visible:true})
  const b=await canvas.boundingBox()

@@ -1,65 +1,163 @@
 {
-  "base": "https://kekaodeni.github.io/xuan-paper-ink-lab/",
-  "requests": 230,
+  "target": "Local /xuan-paper-ink-lab/ under HTTP",
+  "requests": 422,
   "shaders": [
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/fiber.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/leaf.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/leaf-vertex.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/paper.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/paper-grid.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/lbm-collide-stream.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/evaporate-fix.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/inspect.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/sample.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/render-km.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/surface.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/advect-pigment.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/active.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/archive.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/brush-deposit.glsl",
-    "https://kekaodeni.github.io/xuan-paper-ink-lab/engine/shaders/brush-vertex.glsl"
+    "engine/shaders/paper.glsl",
+    "engine/shaders/paper-grid.glsl",
+    "engine/shaders/fiber.glsl",
+    "engine/shaders/leaf.glsl",
+    "engine/shaders/leaf-vertex.glsl",
+    "engine/shaders/lbm-collide-stream.glsl",
+    "engine/shaders/evaporate-fix.glsl",
+    "engine/shaders/sample.glsl",
+    "engine/shaders/inspect.glsl",
+    "engine/shaders/render-km.glsl",
+    "engine/shaders/archive.glsl",
+    "engine/shaders/surface.glsl",
+    "engine/shaders/advect-pigment.glsl",
+    "engine/shaders/active.glsl",
+    "engine/shaders/brush-deposit.glsl",
+    "engine/shaders/brush-vertex.glsl"
   ],
   "demos": [
     {
-      "steps": 1386,
+      "id": 1,
+      "paper": "raw-xuan",
+      "title": "远岫",
+      "steps": 10302,
+      "maxZoom": 1,
+      "zoom": 1,
+      "seconds": 57.26,
       "peaks": [
-        0.02187550812959671,
-        0.020103050395846367,
-        0.0014879114460200071
+        0.0680014,
+        0.0805926,
+        0.0012574
       ],
+      "png": {
+        "mime": "image/png",
+        "width": 3584,
+        "height": 2048,
+        "bytes": 10141914,
+        "dark": 1678735,
+        "red": [
+          7761
+        ]
+      },
       "error": 0
     },
     {
-      "steps": 2313,
+      "id": 2,
+      "paper": "hemp-bark",
+      "title": "劲竹",
+      "steps": 3822,
+      "maxZoom": 1,
+      "zoom": 1,
+      "seconds": 21.244,
       "peaks": [
-        0.052489884197711945,
-        0.12538868188858032
+        0.06992,
+        0.1082833,
+        0.0013371
       ],
+      "png": {
+        "mime": "image/png",
+        "width": 3584,
+        "height": 2048,
+        "bytes": 9474554,
+        "dark": 696375,
+        "red": [
+          10264
+        ]
+      },
       "error": 0
     },
     {
-      "steps": 1026,
+      "id": 3,
+      "paper": "gold-flecked",
+      "title": "春信",
+      "steps": 8724,
+      "maxZoom": 8,
+      "zoom": 1,
+      "seconds": 48.478,
       "peaks": [
-        0.05138211324810982,
-        0.020100068300962448
+        0.0570165,
+        0.0872942,
+        0.0013048
       ],
+      "png": {
+        "mime": "image/png",
+        "width": 3584,
+        "height": 2048,
+        "bytes": 10864899,
+        "dark": 723124,
+        "red": [
+          9833
+        ]
+      },
       "error": 0
     },
     {
-      "steps": 1083,
+      "id": 4,
+      "paper": "half-sized",
+      "title": "天朗氣清",
+      "steps": 2682,
+      "maxZoom": 1,
+      "zoom": 1,
+      "seconds": 14.927,
       "peaks": [
-        0.047187015414237976,
-        0.04599998891353607
+        0.0328363,
+        0.0572695,
+        0.001309
       ],
+      "png": {
+        "mime": "image/png",
+        "width": 3584,
+        "height": 2048,
+        "bytes": 9470086,
+        "dark": 693506,
+        "red": [
+          9959,
+          8004
+        ]
+      },
       "error": 0
     }
   ],
   "errors": [],
+  "complete": true,
   "gl": [
     "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     0,
     true,
-    1
+    1,
+    false,
+    1183,
+    676
   ],
-  "share": "https://kekaodeni.github.io/xuan-paper-ink-lab/studio/index.html?demo=0&view=2&split=0.54&zoom=8&paper=gold-flecked&pigment=cinnabar&x=512&y=512&size=48&water=0.46&load=1&tilt=0&tip=&supply=continuous&capillary=0.18&evaporation=1&resistance=1&weight=1&steps=3"
+  "freehand": {
+    "png": {
+      "mime": "image/png",
+      "width": 3584,
+      "height": 2048,
+      "bytes": 8266918,
+      "dark": 110272,
+      "red": []
+    },
+    "afterPaper": 0,
+    "secondStroke": 106398,
+    "afterClear": 0,
+    "peaks": [
+      0.03932562842965126,
+      0.045740969479084015
+    ]
+  },
+  "runtimeFiles": 47,
+  "runtimeSHA256": "2734f89f85c31dfecfafceef9b7d2b70b4e2039e1e41396befb2cfa165af2548",
+  "restored": "studio/index.html?demo=0&view=2&split=0.54&paper=gold-flecked&pigment=cinnabar&zoom=8&x=896&y=512&size=48&water=0.46&load=1&tilt=0&tip=&supply=continuous&capillary=0.18&evaporation=1&resistance=1&weight=1&steps=3",
+  "viewports": 160,
+  "takeovers": 4,
+  "gestures": 3,
+  "paperSwitches": 5,
+  "notifications": 128,
+  "clear": 5,
+  "uiErrors": []
 }

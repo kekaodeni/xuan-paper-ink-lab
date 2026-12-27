@@ -3,16 +3,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>墨理 · Xuan Paper Ink Lab</title>
+<script>if(new URLSearchParams(location.search).get('format')==='square')document.documentElement.dataset.square=''</script>
 <link rel="stylesheet" href="./style.css"></head>
 <body>
 <header>
 <div class="brand"><b>墨理</b><em>宣</em><small>XUAN PAPER<br>INK LAB</small></div>
-<div id="demos" aria-label="实时演示"><span data-icon="play">演示</span><button>破墨</button><button>劲竹</button><button>落印</button><button>永字</button></div>
+<div id="demos" aria-label="实时演示"><span data-icon="play">演示</span><button>破墨</button><button>劲竹</button><button>春信</button><button>横书</button></div>
 <div class="actions">
 <button id="music" data-icon="music" aria-label="留白雅乐" title="留白雅乐" aria-pressed="false"></button>
 <button id="sound" data-icon="mute" aria-label="笔纸音效" title="笔纸音效" aria-pressed="false"></button>
 <button id="labButton" data-panel="lab" data-icon="lab">Physics Lab</button>
-<button id="save" data-icon="save" title="导出 2048 × 2048 PNG">导出</button></div>
+<button id="save" data-icon="save" title="导出 3584 × 2048 PNG">导出</button></div>
 </header>
 <main>
 <div id="work">
@@ -50,6 +51,10 @@
 <div id="papers"></div><p>更换纸张将清空纸面。</p></aside>
 <aside id="brush" hidden>
 <h2>调笔 <small>BRUSH</small><button data-close data-icon="close" aria-label="关闭"></button></h2>
+<div id="techniques" aria-label="笔法预设">
+ <button data-stroke="center">中锋</button><button data-stroke="flank">侧染</button>
+ <button data-stroke="dry">枯笔</button><button data-stroke="line">勾线</button>
+</div>
 <label>笔径 <output id="diam"></output><input id="size" type="range" min="3" max="144" value="48"></label>
 <label>含水 <output id="wet"></output><input id="water" type="range" min="0" max="1" step=".01" value=".46"></label>
 <label>墨量 <output id="strength"></output><input id="load" type="range" min=".05" max="2" step=".05" value="1"></label>
@@ -62,7 +67,7 @@
 <footer>
 <div id="dock">
 <button id="paperButton" data-panel="paperPanel" data-icon="paper"><span></span></button>
-<button id="brushButton" title="调节笔径、含水、侧锋与双色蘸墨" data-panel="brush" data-icon="brush"><span></span></button>
+<button id="brushButton" title="调节笔径、含水、侧锋与双色蘸墨。按 [ 或 ] 调笔径" data-panel="brush" data-icon="brush"><span></span></button>
 <button id="waterButton" data-panel="brush" data-icon="drop"><span></span></button>
 <i></i>
 <button id="again" data-icon="pipette">滴墨</button>
@@ -71,7 +76,9 @@
 <i></i>
 <button id="clear" title="清空全部笔迹" data-icon="clear">清空</button>
 </div>
+<div class="status">
 <div class="foot"><span id="hint"></span><button id="scale" title="恢复全纸"></button></div>
-</footer>
 <div id="toast" role="status"></div>
+</div>
+</footer>
 <script type="module" src="./studio.mjs"></script></body></html>

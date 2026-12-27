@@ -9,7 +9,10 @@ layout(location=0)out vec4 A;
 layout(location=1)out vec4 H; // fifth, film, water source, fifth released
 layout(location=2)out vec4 release4;
 layout(location=3)out vec2 head;
-const ivec2 offsets[4]=ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1));
+const ivec2 offsets[8]=ivec2[8](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1),
+ ivec2(1,1),ivec2(-1,-1),ivec2(-1,1),ivec2(1,-1));
+// Reciprocal weights, sum w_i d_ix² = 2, sum w_i d_ix^4 = 3 sum w_i d_ix² d_iy².
+float weight(int i){return i<4?2./3.:1./6.;}
 float doseAt(ivec2 p){
  float dist=distance(vec2(p)+.5,drop.xy);
  return clamp(drop.z+.5-dist,0.,1.)*(1.26-.52*min(1.,dist*dist/(drop.z*drop.z)));
@@ -40,13 +43,13 @@ void main(){
  }
  if(inject>.5){
   // Finite contact during injection. Transfer a fraction of the fresh
-  // dose along four downhill capillary links, without aging older marks.
+  // dose along eight downhill capillary links, without aging older marks.
   float original=doseAt(p),z=original;
-  for(int i=0;i<4;i++){
+  for(int i=0;i<8;i++){
    ivec2 q=p+offsets[i];
-   if(any(notEqual(q,clamp(q,ivec2(0),ivec2(1023)))))continue;
+   if(any(notEqual(q,clamp(q,ivec2(0),LAST_CELL))))continue;
    vec4 c=texelFetch(paper,q,0);
-   float gain=.058*(1.-max(b.w,c.w));
+   float gain=weight(i)*.058*(1.-max(b.w,c.w));
    float fraction=clamp(.5+.75*(b.x-c.x)*(1.-uniformSheet),0.,1.);
    z+=gain*((1.-fraction)*doseAt(q)-fraction*original);
   }
@@ -59,24 +62,25 @@ void main(){
   return;
  }
  if(prior>0.)head.x*=.986;
- for(int i=0;i<4;i++){
+ vec4 pore=mix(texelFetch(network,p,0),vec4(0.,0.,.65,.4),uniformSheet);
+ for(int i=0;i<8;i++){
   ivec2 d=offsets[i],q=p+d;
-  if(any(notEqual(q,clamp(q,ivec2(0),ivec2(1023)))))continue;
+  if(any(notEqual(q,clamp(q,ivec2(0),LAST_CELL))))continue;
   vec4 n=texelFetch(oldH,q,0);
   float other=texelFetch(oldHead,q,0).x;
   if(n.y+h.y+prior+other==0.)continue;
   vec4 c=texelFetch(paper,q,0);
   if(c.a>=.9999)continue;
-  head.x+=.115*(1.-max(b.w,c.w))*(other-prior);
+  head.x+=weight(i)*.115*(1.-max(b.w,c.w))*(other-prior);
   // Symmetric leveling of the free surface, plus weak downward gravity.
   float mobility=mix(.022,.0015,max(b.w,c.w));
   if(max(b.w,c.w)>.9)mobility*=.35;
-  vec2 link=.5*(texelFetch(network,p,0).xy+texelFetch(network,q,0).xy);
-  float alignment=dot(link,vec2(d.x*d.x-d.y*d.y,2*d.x*d.y));
+  vec2 link=.5*(pore.xy+texelFetch(network,q,0).xy);
+  float alignment=dot(link,vec2(d.x*d.x-d.y*d.y,d.x*d.y));
   mobility*=max(.04,1.+anisotropy*alignment*2.*(1.-uniformSheet));
   mobility*=1.-.93*max(head.y,texelFetch(oldHead,q,0).y);
   float flux=mobility*(n.y-h.y+.022*(c.x-b.x)*(1.-uniformSheet)+.001*float(d.y)*(h.y+n.y));
-  flux=clamp(flux,-.12*h.y,.12*n.y);
+  flux=weight(i)*clamp(flux,-.12*h.y,.12*n.y);
   float f=flux/max(1.e-12,flux>0.?n.y:h.y);
   H.y+=flux;
   H.x+=f*(flux>0.?n.x:h.x);
@@ -85,7 +89,12 @@ void main(){
  float before=max(0.,H.y);
  if(head.x>0.&&before+texelFetch(state,p,0).y==0.)head.x=0.;
  if(before==0.)head.y=0.;
- H.z=before*(.0016+.0005*(1.-b.a))+.095*(1.-b.a)*max(0.,before-.17);
+ // The surface gives up water progressively across a distribution of
+ // pore mouths. Closed channels keep a deeper residual meniscus.
+ float accessible=(1.-b.a)*clamp(.79+.34*pore.z+.11*(b.z-1.),.58,1.19);
+ float excess=before-(.196-.045*pore.z);
+ float entry=max(0.,excess)*smoothstep(-.01,.062,excess);
+ H.z=before*(.0016+.0005*accessible)+.095*accessible*entry;
  H.y=max(0.,before-H.z-(.000125+.000155*b.a)*evap);
  if(flash>0.){H.yz=vec2(0);head=vec2(0);}
  // Capillary filtration of a concentrated brush film: the tuft

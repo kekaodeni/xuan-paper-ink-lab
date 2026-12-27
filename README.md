@@ -1,107 +1,100 @@
-[![A brush lays down an ink ring on gold-flecked Xuan, followed by a split view of cinnabar and pore flow](docs/showcase/ink.gif)](docs/showcase/cover.png)
+[![墨理 · Xuan Paper Ink Lab 2.0](docs/showcase/cover.png)](https://kekaodeni.github.io/xuan-paper-ink-lab/)
 
 # 墨理 · Xuan Paper Ink Lab
 
-**Paint on a sheet of simulated Xuan paper. Pull the divider across a wet stroke to see where the water goes.**
+**[Paint in the studio](https://kekaodeni.github.io/xuan-paper-ink-lab/)** · [简体中文](README.zh-CN.md) · [Films & downloads](https://github.com/kekaodeni/xuan-paper-ink-lab/releases/tag/v2.0.0) · [Engine API](engine/README.md)
 
-**[Open the live studio](https://kekaodeni.github.io/xuan-paper-ink-lab/)** · [简体中文](README.zh-CN.md) · [Engine API](engine/README.md) · [Validation](docs/release.md) · [Still cover](docs/showcase/cover.png) · [MIT](LICENSE)
+Draw a wet stroke and watch the water outrun the pigment. Drag the split line across its edge to see what the fibres hold back. The same WebGL 2 engine drives your brush and the four live scrolls.
 
-A browser studio and a standalone WebGL 2 engine. The studio plays four live brush scores. Take over at any time with a mouse, trackpad or pen. The engine builds the sheet from curved fibres, then moves water and pigment through it separately. No scanned paper, blur-based spread, build step or runtime packages.
+[![Four live scrolls · accelerated excerpts](docs/showcase/ink.gif)](https://github.com/kekaodeni/xuan-paper-ink-lab/releases/tag/v2.0.0)
 
-## Open the studio
+## Four scrolls, one brush
 
-From the repository root, run `npm start` with Node.js 20+ and open [the studio](http://127.0.0.1:4179/). No install is needed. A static HTTP server at the project root also works at `/studio/`. Use a browser with WebGL 2, floating-point render targets and four draw buffers.
+Select a title to start the live score or open a picture at 3584 × 2048. Touch the paper at any time to take over. Both sound controls start off. Enable the brush for paper friction and the second channel for sparse, original synthesized harmonics.
 
-[Landscape](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) · [Bamboo](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) · [Gold and seal](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) · [永](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) · [Blank sheet](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0)
+| [破墨 · Mist on the river](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) | [劲竹 · Bamboo and rock](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) |
+| :--- | :--- |
+| [![破墨](docs/showcase/hills.webp)](docs/showcase/hills.webp) | [![劲竹](docs/showcase/grove.webp)](docs/showcase/grove.webp) |
+| Water opens up the far ridge on raw Xuan. | A drying brush splits along the hemp grain. |
+| **[金笺春信 · Spring on gold](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3)** | **[天朗氣清 · Clear skies, pure air](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4)** |
+| [![金笺春信](docs/showcase/spring.webp)](docs/showcase/spring.webp) | [![天朗氣清](docs/showcase/shanju.webp)](docs/showcase/shanju.webp) |
+| Plum blossom and sparrows around gold leaf. | Four characters on half-sized Xuan, finished with two seals. |
 
-![Mountain washes in the studio](docs/showcase/studio.png)
+**Calligraphy source.** 天朗氣清 follows four consecutive characters from the Shenlong copy of Wang Xizhi’s *Lanting Xu*, traditionally attributed to Feng Chengsu (Tang dynasty), Palace Museum, Beijing. The offline reference is the public-domain [Wikimedia Commons plate, File:LantingXu.jpg](https://commons.wikimedia.org/wiki/File:LantingXu.jpg) (PD-Art). Pressure, tilt and timing are interpretive. The studio loads no external fonts, textures or facsimiles. [Source and reconstruction](docs/lanting.md)
 
-Drag to paint. Hold **Shift** for clear water, scroll to zoom and hold **Space** while dragging to pan. Pick a second colour for the tip or let the brush run dry. The speaker and note controls independently enable paper friction and sparse synthesized strings. Both start off. Changing paper clears the sheet. Export a 2048² PNG before switching. Shared URLs preserve settings, not hand-drawn marks.
+## Try an experiment
 
-## One drop, twenty-five outcomes
+![Wide studio on raw Xuan](docs/showcase/studio.png)
 
-Each cell starts with a radius of 30 lattice units and the same ink and water dose. Columns change paper. Rows change pigment. Every cell runs for eight simulated seconds with seed 1701.
+Start on a [blank sheet](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0) with the studio’s 46% water setting. Try the same mark with a wetter brush. Hold Shift to add clear water while the stroke is still wet. Dry it, change pigment, then cross the first mark. A mouse, trackpad or pressure pen works.
 
-![Five paper stocks by five pigments](docs/showcase/matrix.png)
+Open [Physics Lab](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0&view=2&paper=gold-flecked&pigment=cinnabar&zoom=8&split=0.5) and use the drop tool. Keys 1–5 cycle through the painting, fibres, flow, layers and water–pigment separation. The microscope integrates a finite aperture over the simulated sheet.
 
-A drop spreads through raw Xuan, stays compact on alum-sized paper and follows the local fibre field on hemp. Gold leaf blocks wetting. The three views below sample the same cinnabar drop at one second.
+![Split view of cinnabar on gold](docs/showcase/lab.png)
 
-![Cinnabar on gold-flecked paper at eight times magnification](docs/showcase/microscope.png)
+| Same drop · five papers × five pigments | Cinnabar · 8× optics and fibre structure |
+| :--- | :--- |
+| [![5 × 5](docs/showcase/matrix.png)](docs/showcase/matrix.png) | [![8×](docs/showcase/microscope.png)](docs/showcase/microscope.png) |
 
-## Inside a stroke
+## Run locally
 
-Press **1–5** for the painting, fibre microscope, velocity, layer channels and water–pigment separation. Open **Physics Lab** to drag the split, change magnification up to 8× or adjust the solver.
+Use Node.js 22.12+ and a recent browser with WebGL 2 and `EXT_color_buffer_float`. Serve the repository over HTTP. The studio has no build step or runtime packages.
 
-![Physics Lab showing a wet edge and its velocity vectors](docs/showcase/lab.png)
+```sh
+npm start
+# http://127.0.0.1:4179/
+```
 
-| GPU work | What changes |
-|---|---|
-| Sheet creation | Rasterize 20,900–39,000 curved fibres at 2048². Average 2×2 samples for the transport grid |
-| Brush contact | Sweep 24 bending bundles. Pressure, tilt, speed, remaining liquid and ridge height modulate transfer |
-| Surface film | Exchange water and pigment along links, infiltrate by sizing and evaporate |
-| Pore flow | Stream and relax D2Q9 populations with partial reflection and capillary forcing |
-| Pigment transport | Filter five mobile masses and accumulate immobile deposits in FP32 |
-| Display | Composite ordered dry layers, mobile colour and film with finite-layer Kubelka–Munk reflectance, then shade wetness and relief |
+### Embed the engine
 
-The 1024² solver defaults to three substeps per 1/60 s tick. Render once after stepping. Zoom changes the camera. It does not refine the lattice. The model uses relative parameters and experimental closures. Its coefficients are not laboratory measurements or a literal reproduction of any one paper.
-
-## Use just the engine
-
-Copy [engine/](engine/) including its shaders and license. Save this next to it as HTML and serve over HTTP. The left half shows the painting and the right half shows pore velocity.
+Copy [engine/](engine/) beside this HTML file, including its shaders and license. The default lattice is 1024². Set `gridWidth` for a wide sheet. [API, coordinates and disposal](engine/README.md)
 
 ```html
-<canvas width="1024" height="1024"></canvas>
+<canvas width="1792" height="1024"></canvas>
 <script type="module">
 import { createInkEngine } from './engine/index.mjs'
 const ink = await createInkEngine(document.querySelector('canvas'), {
-  paper: 'gold-flecked', pigment: 'cinnabar'
+  gridWidth: 1792, paper: 'gold-flecked', pigment: 'cinnabar'
 })
-ink.dropInk(512, 512, 48)
-ink.dropWater(554, 500, 24)
-let last = performance.now()
-function frame(now) {
-  ink.step(Math.max(0, Math.min(.05, (now - last) / 1000)))
+ink.dropInk(896, 512, 48)
+ink.dropWater(938, 500, 24)
+function frame() {
+  ink.step()
   ink.render({ view: 2, split: .5, zoom: 5 })
-  last = now
-  requestAnimationFrame(frame)
+  if (!ink.settled) requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
 </script>
 ```
 
-See the [API and stroke example](engine/README.md) for pressure input, finite supply, inspection buffers and cleanup. [Standalone verification](docs/validation/standalone.json) loads the renamed directory in isolation and blocks requests outside the test origin.
+## Inside a stroke
 
-## Measured performance
+| Stage | Work on the GPU |
+| --- | --- |
+| [Paper](docs/physics.md) | Bake curved bark and straw ribbons, short fines and sizing. Reduce 3584 × 2048 detail to 1792 × 1024 material cells. |
+| [Contact](docs/brush.md) | Deposit water and pigment along the swept bristle tracks using pressure, tilt and local height. |
+| [Transport](docs/ink.md) | Couple a surface film to a D2Q9 pore lattice. Filter pigment, evaporate water and fix particles. |
+| Optics | Composite ordered dry and wet layers with a Kubelka–Munk model, relief and wet reflections. Resolve the selected view once per displayed frame. |
 
-One six-second Chrome 159 run on Windows, RTX 3070 Ti Laptop GPU, ANGLE D3D11. Headless Chrome used GPU acceleration with its blocklist bypassed. The 1600 × 1000 viewport contained a 776² drawing buffer. Synthetic mouse input, split fibre view, paper sound on, music off, 77.53% initial wet coverage. Frame intervals include browser scheduling and are not GPU kernel timings.
+### Measured on one laptop
 
-| Draws | Draw FPS | P95 | P99 | Over 20 ms |
-|---:|---:|---:|---:|---:|
-| 991 | 165.01 | 6.2 ms | 6.3 ms | 0 |
+Chrome 159 · Windows · RTX 3070 Ti Laptop · ANGLE D3D11. A 1600 × 1000 window, 1050 × 600 canvas, 1792 × 1024 simulation, split view and brush audio. Synthetic continuous pointer input for 6.01 s, starting with 77.8% of the sheet wet.
 
-[Frame samples](docs/validation/studio-load.json) · [Regression report](docs/release.md). Performance varies with hardware, active area, precision and substeps. Mobile performance has not been established.
+| Measurement | Result |
+| --- | ---: |
+| Draws per second | 164.5 |
+| Frame interval p95 / p99 | 6.2 / 6.4 ms |
+| Allocated texture storage / initialization peak | 770.5 / 826.5 MiB |
 
-## Reproduce
-
-Development checks use Node.js 22.12+ and installed Chrome. Set `CHROME_PATH` outside the default Windows location. Puppeteer is development-only. Both showcase commands require GPU access. Motion encoding also uses FFmpeg. The audit works in a checkout or an extracted archive.
+This short, refresh-limited sample excludes recording and PNG export. On memory-constrained devices try the [square studio](https://kekaodeni.github.io/xuan-paper-ink-lab/?format=square&demo=0). [Reproduction, limits and numerical data](docs/release.md)
 
 ```sh
 npm ci
 npm run test:all
 npm run test:pages
 npm run audit:release
-npm run showcase
-npm run showcase -- --motion
 ```
 
-The full suite tests the standalone engine, both documentation examples, conservation, ablations, brush gestures, lift, jitter, layout, audio and frame pacing. Results go to `test-results/`. No network access is needed after the development dependencies and Chrome are installed.
+Tests use Chrome and Puppeteer Core. Set `CHROME_PATH` to the browser executable outside the default Windows installation. The performance gate is hardware dependent.
 
-## Sources and license
-
-- Chu & Tai · [Real-Time Painting with an Expressive Virtual Chinese Brush](https://doi.org/10.1109/MCG.2004.37) · IEEE CG&A, 2004
-- Chu & Tai · [MoXi: Real-Time Ink Dispersion in Absorbent Paper](https://isgwww.cs.uni-magdeburg.de/~stefans/npr/entry-Chu-2005-MRT.html) · SIGGRAPH, 2005
-- Curtis et al. · [Computer-Generated Watercolor](https://www.eecs.umich.edu/courses/eecs498-2/papers/curtis97.pdf) · SIGGRAPH, 1997
-
-[Water equations](docs/physics.md) · [Ink and optics](docs/ink.md) · [Brush mechanics](docs/brush.md). [cloud-lab](https://github.com/lovisdotio/cloud-lab) inspired the separation between engine and interactive laboratory. The ink implementation is independent.
-
-[MIT](LICENSE) © 2026 Xuan Paper Ink Lab contributors.
+[MIT license](LICENSE) · [Share card](docs/showcase/social.png) · [Model and references](docs/physics.md)

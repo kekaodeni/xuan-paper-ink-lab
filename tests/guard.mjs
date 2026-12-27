@@ -1,7 +1,7 @@
 // Write only failures. Successful fragments discard so a later step cannot erase an error.
 export function installGuard(g){
  const {gl}=g
- const faults=g.target(1024,[gl.RGBA8])
+ const faults=g.plane([gl.RGBA8])
  const check=g.program(`#version 300 es
  precision highp float;
  uniform highp sampler2D A,D,M;
@@ -17,10 +17,10 @@ export function installGuard(g){
  return {
   inspect([A,D,M]){g.draw(check,faults,{A,D,M})},
   count(){
-   const pixels=new Uint8Array(1024*1024*4)
+   const pixels=new Uint8Array(g.width*g.height*4)
    gl.bindFramebuffer(gl.FRAMEBUFFER,faults.f)
    gl.readBuffer(gl.COLOR_ATTACHMENT0)
-   gl.readPixels(0,0,1024,1024,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+   gl.readPixels(0,0,g.width,g.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
    if(gl.getError())throw Error('guard readback')
    return pixels.reduce((n,x)=>n+(x>0),0)/4
   }

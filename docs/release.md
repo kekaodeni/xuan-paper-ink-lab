@@ -1,18 +1,22 @@
-# Validation · 验证报告
+# Xuan Paper Ink Lab 2.0.0 · Verification
 
-**[Live studio · 在线画室](https://kekaodeni.github.io/xuan-paper-ink-lab/)**
+[Studio](https://kekaodeni.github.io/xuan-paper-ink-lab/) · [Release](https://github.com/kekaodeni/xuan-paper-ink-lab/releases/tag/v2.0.0) · [English](../README.md) · [简体中文](../README.zh-CN.md)
 
-[破墨](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) · [劲竹](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) · [落印](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) · [永字](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) · [空白画纸](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0)
+## Replay the four scrolls
 
-Run locally with `npm start` and open [localhost](http://127.0.0.1:4179/).
+| Direct link | Paper | Score duration | Look for |
+| --- | --- | ---: | --- |
+| [破墨](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=1) | Raw Xuan | 57.37 s | Clear water entering wet mountain washes, the distant boat and the vertical 山月 seal |
+| [劲竹](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=2) | Hemp bark | 21.36 s | Fibres breaking up the dry culms, then dark leaves and a white-letter 墨 seal |
+| [金笺春信](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=3) | Gold-flecked | 48.61 s | Flow around leaf at 8×, plum, two sparrows and the 春 seal |
+| [天朗氣清](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=4) | Half-sized Xuan | 15.03 s | Four ink loads across the calligraphy and two cinnabar seals |
+| [Physics Lab](https://kekaodeni.github.io/xuan-paper-ink-lab/?demo=0&paper=gold-flecked&pigment=cinnabar&view=2&zoom=8&split=0.5) | Gold-flecked | Interactive | Click the drop tool and drag the split |
 
-[Engine isolation](validation/standalone.json) · [Numerical and interaction checks](validation/summary.json) · [Frame intervals](validation/studio-load.json)
-
-The suite ran on Windows with Node 24.19.0, Chrome 159.0.8154.110 and an RTX 3070 Ti Laptop GPU via ANGLE D3D11. Headless Chrome used GPU acceleration with the browser blocklist bypassed. This is one desktop measurement. Test other browsers, GPUs and display densities separately.
+Durations describe the programmed scores. Real playback includes paper generation, fixed ticks and frame scheduling. The [fourth scroll](lanting.md) derives from the public-domain [File:LantingXu.jpg](https://commons.wikimedia.org/wiki/File:LantingXu.jpg), the Shenlong copy held by the Palace Museum, traditionally attributed to Feng Chengsu. Its brush dynamics are reconstructed. The reference plate and fonts are absent from the runtime.
 
 ## Reproduce
 
-Install Chrome and Node 22.12 or later. Set `CHROME_PATH` if Chrome is outside the default Windows location. Run from the project root.
+Use Node.js ≥22.12, npm and a hardware-accelerated Chrome installation. Set `CHROME_PATH` if the browser is outside the Windows default. Run from the repository root.
 
 ```sh
 npm ci
@@ -21,41 +25,40 @@ npm run test:pages
 npm run audit:release
 ```
 
-The full suite exited with status 0. Tests use temporary loopback servers. Keep `STUDIO_URL` unset to exercise the bundled studio. Fresh diagnostics and screenshots go to `test-results/`. The linked JSON files record the measured run. No Git checkout is required.
+- [Standalone](validation/standalone.json) copies only the engine to a temporary HTTP root. It tests both precision modes, square and wide, drawing and readback. [Examples](../tests/examples.mjs) executes the README snippets.
+- [Numerics](validation/summary.json) summarizes the water control, three ablations and pigment transport. [Layer isolation](validation/dry-layers.json) compares old overlap pixels during remote pen-down, movement, release, drops and subsequent steps at two scales.
+- [Load](validation/studio-load.json) and [local subpath](validation/pages.json) retain selected measurements. The latter includes four real-time playbacks, audio peaks, five seal regions, exported PNG dimensions and hashes of the runtime source set. For deployment verification set `PAGES_URL=https://kekaodeni.github.io/xuan-paper-ink-lab/` in the environment and rerun `npm run test:pages`. The script reads deployed files, normalizes line endings, compares them to the checkout and writes a separate local report.
+- `npm run showcase` regenerates [the matrix](showcase/matrix.png) and [the microscope](showcase/microscope.png). Both use seed 1701, an isolated square lattice and identical drop input. The 25 samples advance for 2.50 simulated seconds. The paired 8× crops show a second experiment at 1.00 s. The [scrolls](../README.md) use the studio’s wide lattice.
 
-| Check | Observation |
-|---|---|
-| Standalone import | Served the engine at /ink/ with no studio access. Loaded 9 ES modules and 16 shaders. FP16 and FP32 each drew ink, water and a stroke, advanced 36 steps, rendered all five views and restored blank paper with no GL errors |
-| Documentation | The two quick starts match. Both the split-view example and the engine stroke example rendered in Chrome |
-| Water | Four 600-step runs. Zero fault pixels and a maximum sampled relative drift of 6.58 × 10⁻⁷ |
-| Transport | Tested edge evaporation, filtering, uniform paper and rotated fibres. The hemp spread ratio changed from 1.56 to 0.62 under rotation. Fixed pigment loss on rewetting was zero |
-| Brush | 600 frames. Peak sampled relative pigment error was 1.23 × 10⁻⁷ in mixed precision and 1.80 × 10⁻⁷ in FP32 |
-| Mouse | The corresponding errors were 6.48 × 10⁻⁹ and 3.82 × 10⁻⁹. All 14 release cases preserved the visible footprint. Jitter, pauses, corners and 150–200 ms wrist sweeps passed |
-| Studio | Checked panel layout at 430, 600 and 1440 px, ten header widths, eight sound toggle transitions, friction envelopes, takeover, sharing and 2048² PNG export. No captured page errors |
-| Load | 991 draws and 1083 physical iterations in 6005.6 ms. 165.01 draws/s, P95 6.2 ms, P99 6.3 ms, maximum 6.6 ms |
+## What the measurements mean
 
-The [load test](../tests/studio-load.mjs) uses a 1600 × 1000 viewport and 776² backing buffer, a 1024² simulation, three substeps, 77.53% initial wet coverage, synthetic mouse strokes, a fibre split at 47%, paper friction on and music off. The timing includes browser scheduling.
+Five wet pigments were injected in each precision mode. For each pigment the relative drift is |M(t)/M(0) − 1|, summed over the surface, flow and fixed layers before taking the ratio. The table reports the maximum across pigments and steps 180, 600 and 1440. The last column is the fixture change in a rewet test.
 
-## Dry overpainting · 干墨叠色
+| Lattice | Mode | Maximum sampled drift | Fixture change |
+| --- | --- | ---: | ---: |
+| 1024 × 1024 | FP16 | 1.227 × 10⁻⁷ | 0 |
+| 1024 × 1024 | FP32 | 2.291 × 10⁻⁷ | 0 |
+| 1792 × 1024 | FP16 | 1.199 × 10⁻⁷ | 0 |
+| 1792 × 1024 | FP32 | 2.276 × 10⁻⁷ | 0 |
 
-Run `npm run test:layers` for the [pixel regression](../tests/dry-layers.mjs) alone. The [results](validation/dry-layers.json) cover oil soot → cinnabar, the reverse order, oil soot → cinnabar → oil soot and indigo → ochre → pine soot. The engine dries each layer before the next application. Each group is checked against its original crop after the other groups are drawn.
+These labels describe the transport configuration. Pigment inventory includes 32-bit storage in both modes. The drift figures measure these scenes only. In the dry-layer test, none of the 22 sampled events per mode changed any protected pixel at either scale.
 
-At each of 22 checkpoints per precision, compare a 775 × 224 colour crop and a 192 × 192 detail at 8×. Across short and long strokes, release, a drop, flow and switching views, no RGB pixel changed. Opposite two-colour orders kept distinct centre values of (167, 56, 40) and (13, 11, 10) on this device. The test compares within a run, allowing device-specific shading.
+| Raw Xuan control | Normal | With the named effect disabled |
+| --- | ---: | ---: |
+| Boundary coefficient of variation at 1440 steps, uniform paper | 0.0448 | 0.00455 |
+| Water radius minus pigment radius at 540 steps, filtration | 2.04 cells | −3.90 cells |
+| Front/interior deposition at 1440 steps, edge transport | 1.13 | 0.68 |
 
-在两种精度下，远处短笔和长笔从按下到抬起、滴墨、继续渗流及切换视图后，未触碰的干墨区域均保持原色。已干层的光学归档使用固定大小的 FP32 缓冲，显存用量比原先增加 72 MiB。详见[叠色方程](ink.md)。
+See [transport and optics](ink.md), [capillary solver](physics.md) and [brush](brush.md) for definitions, approximations and references. These are rendered numerical experiments in lattice units. They do not establish material constants for historic paper.
 
-## GitHub Pages
+## Performance and limits
 
-[Browser report](validation/pages.json) · [Test](../tests/pages.mjs)
+The [load test](../tests/studio-load.mjs) used Chrome 159.0.8154.113 on Windows with an RTX 3070 Ti Laptop GPU via ANGLE D3D11. The 1600 × 1000 page contained a 1050 × 600 drawing buffer. The 1792 × 1024 solver ran with split inspection, brush audio, continuous synthetic mouse moves and 77.8% initial wet coverage. Over 6005.4 ms it drew 988 frames and took 1083 simulation steps. Frame intervals reached 6.2 ms at p95 and 6.4 ms at p99, with none above 20 ms. The measured 164.5 draws/s are refresh-dependent. This short sample excludes initialization, video recording, PNG encoding and sustained thermal load.
 
-The Pages check opened all four scores to completion, observed nonzero Web Audio output, changed the split from 55% to 54% and reopened the shared settings at 8×. All 16 shader assets loaded. No failed requests, HTTP errors or JavaScript errors were recorded. Audio was measured inside the browser, before device output. The frame timings above come from the local load test.
+The engine counts texture allocations, excluding browser, driver and display buffers. For the wide canvas it reports about 770.5 MiB resident and 826.5 MiB at startup in the default mode. A large sheet may exceed a mobile device’s resources. Use `?format=square&demo=0` for the smaller sheet. The automated performance check requires more than 58 draws/s and at least 1030 steps over its six-second window.
 
-By default, `npm run test:pages` serves a local project subpath. To check the live deployment, set `PAGES_URL` to `https://kekaodeni.github.io/xuan-paper-ink-lab/` before running it.
+## 中文复核说明
 
-## 素材与复测
+先运行上方命令。独立引擎、物理与画室测试可在本地复现，子路径报告记录本地 HTTP 服务的结果。把环境变量 `PAGES_URL` 设为正式画室根地址后，另行核对线上四卷、声音输出、导出、换纸、清空及代码一致性。测试文件写入被忽略的 `test-results/`。录制、性能采样与内容验收分开进行。
 
-在根目录运行 `npm run showcase` 重绘[封面](showcase/cover.png)、[画室](showcase/studio.png)、[矩阵](showcase/matrix.png)、[显微图](showcase/microscope.png)和[分屏](showcase/lab.png)。运行 `npm run showcase -- --motion` 以 FFmpeg 编码[十秒动图](showcase/ink.gif)。这两条命令会覆盖对应的宣传文件。
-
-动图前六秒取自洒金墨环与落印轨迹，后四秒切换到独立朱砂滴墨的流场和纤维视图。模拟按固定时钟推进，动图以 20 FPS 编码，与上表中的实时绘制帧率分开计量。笔迹与纸张来自引擎，标题和分屏线由 Canvas 2D 排版。
-
-测试使用数值输入夹具。笔心厚度、边界形态和运动连续性使用客观阈值判定，不能替代对实际手写体验的评价。
+表中守恒误差取五种颜料在三个时刻的最大相对偏差。两种精度都含 32 位颜料存储。消融表分别展示纸纹、过滤与边缘输运的影响。实测帧率仅代表上述单机短时负载，显存统计未计浏览器和驱动开销。第四卷取形依据与笔路演绎见[图版说明](lanting.md)。

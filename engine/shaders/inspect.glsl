@@ -3,6 +3,7 @@ precision highp float;
 uniform highp sampler2D state,paper,pulp;
 uniform float view,zoom,split;
 uniform vec2 size,center;
+uniform vec3 white;
 out vec4 color;
 // SAMPLER
 // OPTICS
@@ -12,9 +13,13 @@ float lineDist(vec2 p,vec2 a,vec2 b){
 }
 void main(){
  vec2 xy=gl_FragCoord.xy;
+#if WIDE_SHEET
+ float scale=1./min(size.x/SHEET.x,size.y/SHEET.y)/zoom;
+#else
  float scale=1024./min(size.x,size.y)/zoom;
+#endif
  vec2 p=center+(xy-size*.5)*scale;
- if(any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1024)))){color=vec4(.13,.15,.15,1);return;}
+ if(any(lessThan(p,vec2(0)))||any(greaterThan(p,SHEET))){color=vec4(.13,.15,.15,1);return;}
  vec4 b=sampleGrid(paper,p*2.);
  vec4 m=sampleGrid(state,p);
  float w=max(m.y,0.),ink=1.-exp(-5.*w);
@@ -22,8 +27,9 @@ void main(){
  float mode=xy.x<size.x*split?0.:view;
  float detail=smoothstep(1.,5.,zoom);
  float grain=sampleGrid(pulp,p*2.).r;
- vec3 c=vec3(.965,.943,.882)+mix(.42,1.,detail)*(.072*light-.043*b.x)
-        -(.031-.019*detail)*grain-.006*(1.-detail);
+ vec3 ivory=white;
+ vec3 c=ivory+mix(.43,1.,detail)*(.063*light-.032*b.x)
+        -.036*grain-.007*(1.-detail);
 #ifdef INK
  if(mode!=1.&&mode!=2.)c=optics(p,b,c,w,mode);
 #else
@@ -50,15 +56,5 @@ void main(){
    c=mix(c,vec3(1.,.965,.79),1.-smoothstep(.25,1.3,dist));
   }
  }
-#ifdef INK
- if(gold>.5){
-  vec2 leaf=sampleGrid(foilMap,p*2.).xy;
-  float coverage=smoothstep(.12,.82,leaf.x);
-  float shine=smoothstep(.04,.9,leaf.y);
-  vec3 metal=mix(vec3(.845,.598,.186),vec3(1.,.913,.55),shine);
-  metal=mix(metal,vec3(1.,.992,.845),.8*smoothstep(.74,1.,leaf.y));
-  c=mix(c,metal,coverage);
- }
-#endif
  color=vec4(c,1);
 }

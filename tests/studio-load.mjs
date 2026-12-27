@@ -25,12 +25,35 @@ await browserTest(async page=>{
   // Synthetic DOM pointers lack native capture. No other handler is replaced.
   canvas.setPointerCapture=()=>{}
   function wet(){
-   const {wetRadius,water,total,errors}=measure(e,1024)
-   return {fraction:Math.PI*wetRadius**2/1024**2,water,total,errors}
+   const w=e.gridWidth??1024
+   if(w===1024){
+    const {wetRadius,water,total,errors}=measure(e,1024)
+    return {fraction:Math.PI*wetRadius**2/1024**2,water,total,errors}
+   }
+   const total=[0,0,0,0,0],a=e.read(1,'film'),b=e.read(2,'water')
+   let covered=0,water=0,errors=0
+   for(let j=1;j<a.length;j+=4){
+    const v=a[j]+b[j]
+    if(!Number.isFinite(v)||v<0)errors++
+    if(v>.015)covered++
+    water+=v
+   }
+   for(const [layer,i] of [['film',0],['film',1],['mass',0],['mass',1],['mass',2],['mass',3]]){
+    const data=layer==='film'&&i===1?a:e.read(i,layer)
+    for(let j=0;j<data.length;j+=4)for(let k=0;k<(i%2?1:4);k++){
+     const v=data[j+k]
+     if(!Number.isFinite(v)||v<0)errors++
+     total[i%2?4:k]+=v
+    }
+   }
+   return {fraction:covered/(w*1024),water,total,errors}
   }
   input('pointerdown',0)
   for(let i=0;i<40;i++){input('pointermove',i*10);await frame()}
-  e.dropWater(512,512,505)
+  if(e.gridWidth===1792){
+   e.dropWater(448,512,480)
+   e.dropWater(1344,512,480)
+  }else e.dropWater(512,512,505)
   const before=wet()
   for(let i=0;i<12;i++)await frame()
   const samples=[]
@@ -49,14 +72,17 @@ await browserTest(async page=>{
   document.querySelector('#dry').click()
   const dried=wet()
   const ordered=samples.slice().sort((a,b)=>a-b)
-  return {gpu:e.caps.renderer,width:canvas.width,elapsed:last-t0,callbacks:samples.length,
+  return {gpu:e.caps.renderer,width:canvas.width,height:canvas.height,grid:e.gridWidth??1024,storage:e.textureStorage,elapsed:last-t0,callbacks:samples.length,
    fps:samples.length*1000/(last-t0),draws,drawFPS:draws*1000/(last-t0),ticks,
    p95:ordered[Math.floor(ordered.length*.95)],p99:ordered[Math.floor(ordered.length*.99)],
    over20ms:samples.filter(t=>t>20).length,before,after,dried,samples}
  })
+ result.browser=await page.browser().version()
+ result.document=await page.evaluate(()=>location.pathname)
  await writeFile('test-results/studio-load.json',JSON.stringify(result,null,2))
  const {samples,...report}=result
  console.log(report)
+ assert.equal(result.grid,1792)
  assert(result.before.fraction>.7&&result.drawFPS>58&&result.ticks>=1030)
  assert.equal(result.dried.water,0)
  assert.equal(result.dried.errors,0)

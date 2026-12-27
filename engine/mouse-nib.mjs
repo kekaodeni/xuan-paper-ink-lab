@@ -4,8 +4,8 @@ const clamp=x=>Math.max(0,Math.min(1,x))
 const ease=x=>clamp(x)**2*(3-2*clamp(x))
 const mix=(a,b,t)=>a+t*(b-a)
 export function mouseNib(start,size,emit){
- const spacing=Math.max(.7,Math.min(3,size*.043))
- const radius=Math.max(3,size*.24)
+ const spacing=Math.max(.35,Math.min(.7,size*.064),Math.min(3,size*.043))
+ const radius=Math.max(1.25,size*.24)
  let entryLead
  const queue=[],history=[{...start,arc:0,ds:0}],window=[start]
  let anchor=start,dist=0,speed=0,force=.42,hold=0,peak=0,belowPeak=0
@@ -14,7 +14,7 @@ export function mouseNib(start,size,emit){
  function push(point){
   if(![point.x,point.y,point.time,point.tx,point.ty].every(Number.isFinite))throw RangeError('pointer')
   const d=Math.hypot(point.x-anchor.x,point.y-anchor.y)
-  if(d<.35)return
+  if(d<Math.min(.35,size*.027))return
   const dt=Math.max(1,point.time-anchor.time)
   if(!dist)hold=ease((dt-22)/115)
   window.push(point)
@@ -31,10 +31,11 @@ export function mouseNib(start,size,emit){
    peak=Math.max(rate,peak*Math.exp(-ds*ease((belowPeak/size-.8)/.65)/(size*.84)))
    // A mouse reports tangential speed, not normal pressure. The belly
    // stays loaded through ordinary speed changes, even on a fast crossbar.
-   const load=.335+.425/(1+(Math.max(0,peak-.32)/1.57)**1.32)
+   const load=.318+.46/(1+(Math.max(0,peak-.28)/1.48)**1.36)
    force=mix(force,load,1-Math.exp(-ds/(size*(load>force?.64:.42))))
-   const entry=ease(s/(size*(.67-.32*hold)))
-   const initial=.33+.16*hold
+   const reach=clamp(s/(size*(.61-.22*hold)))
+   const entry=mix(ease(reach),Math.sqrt(reach),.32)
+   const initial=.275+.26*hold
    queue.push({x:mix(anchor.x,point.x,t),y:mix(anchor.y,point.y,t),time:mix(anchor.time,point.time,t),
     tx:point.tx,ty:point.ty,speed:rate,force:mix(initial,force,entry),arc:s,ds,entry})
   }
@@ -65,7 +66,7 @@ export function mouseNib(start,size,emit){
    x+=k*p.x;y+=k*p.y;w+=k
   }
   x=w?x/w:q.x;y=w?y/w:q.y
-  let shear=0
+  let shear=0,force=q.force
   if(q.entry<1){
    // Roll onto the first sustained direction, even when the first
    // pixel was sideways or backwards. Keep the down point anchored.
@@ -75,9 +76,22 @@ export function mouseNib(start,size,emit){
    const blend=1-ease(q.arc/reach)
    x=mix(x,start.x+dx*q.arc/lead.arc,blend)
    y=mix(y,start.y+dy*q.arc/lead.arc,blend)
-   shear=(1-q.entry)*(.38*Math.cos(2*Math.atan2(dy,dx))-.74*hold+.4*q.ty)
+   const phi=Math.atan2(dy,dx)
+   shear=(1-q.entry)*(.16*Math.cos(2*phi)-.49*hold+.37*q.ty+.2*ease((q.speed-1)/1.3))
+   // The far edge rolls onto the page after the leading edge. This is
+   // internal shaft inclination, never a synthetic change to the track.
+   const speedIn=lead.arc/Math.max(1,lead.time-start.time)
+   const held=ease((lead.time-start.time-19)/72)
+   const transverse=(dx*(q.y-start.y)-dy*(q.x-start.x))/Math.max(1,lead.arc*lead.arc)
+   const seat=clamp(.59*held+.21*hold)
+   const drift=Math.max(-1,Math.min(1,transverse*4))
+   const lean=(.26*seat+.056+.18*drift)*(1-q.entry)
+   const load=ease((q.arc/size)/.44)
+   force*=1+(.3*seat-.17*ease((speedIn-.55)/.98))*(1-load)
+   shear+=(.19-.70*seat+.34*drift)*(1-load)
+   if(!q.ty&&!q.tx)return {...q,x,y,force,shear,ty:lean*Math.cos(phi),tx:-lean*Math.sin(phi)}
   }
-  return {...q,x,y,shear}
+  return {...q,x,y,force,shear}
  }
  function finish(){
   if(!queue.length)return
@@ -127,25 +141,59 @@ export function mouseNib(start,size,emit){
   const diagonal=ease(Math.abs(x)/.48)
   const needle=ease((exit-.6)/1.1)
   const impulse=ease((exit-5.85)/1.35)*straight*reach
-  const flick=Math.max(impulse,roll*(.61+.39*Math.max(diagonal,needle)))*(1-dot)
+  // Detect a real rising exit measured over the last tuft width. A hook
+  // has an approaching leg, a turn and enough travel back out of the bend.
+  // A lone reversed mouse packet or a gently rising crossbar cannot qualify.
+  let k=n-1
+  while(k>0&&end-queue[k].arc<size*.88)k--
+  const heel=queue[k],run=Math.max(1,end-heel.arc)
+  const rise=(tip.y-heel.y)/run
+  const rising=ease((rise-.24)/.39)*ease((run/size-.43)/.4)
+  const launch=ease((run/Math.max(tip.time-heel.time,1)-.34)/.89)
+  // A long turn can cancel the displacement of the complete stroke.
+  // Measure the last coherent leg separately. Require an exit wider
+  // than the loaded tuft and a sustained transverse motion.
+  let l=k
+  while(l>0&&end-queue[l].arc<size*1.62)l--
+  const ankle=queue[l],leg=Math.max(1,end-ankle.arc)
+  const ux=(tip.x-ankle.x)/leg,uy=(tip.y-ankle.y)/leg
+  const clean=ease((Math.hypot(ux,uy)-.78)/.19)*ease((leg/size-.94)/.55)
+  const deflection=Math.abs(x*uy+down*ux)
+  const redirect=Math.max(1-coherent,ease((deflection-.19)/.55))
+  const retreat=ease((Math.abs(ux)-.3)/.45)*ease((Math.abs(uy)-.10)/.20)
+  const build=ease((leg/Math.max(1,tip.time-ankle.time)-.39)/.66)
+  const active=redirect*retreat*clean*reach*build*ease(end/size-1.94)
+  const unwind=active*ease((Math.abs(rise)-.06)/.18)
+  const liftOut=Math.max(rising*(.38+.62*launch)*reach,unwind)
+  const flick=Math.max(impulse,roll*(.61+.39*Math.max(diagonal,needle)),liftOut)*(1-dot)
   const span=1.26+.31*ease(-x*2)+.52*ease((pace-1.24)/1.24)
-  const tail=Math.min(end*(.84-.56*dot),size*(.38+span*flick),.99*(end-queue[0].arc)+spacing)
+  const tail=Math.min(end*(.84-.56*dot),size*(.44+span*flick),.99*(end-queue[0].arc)+spacing,
+   liftOut>roll&&liftOut>impulse?Math.max(1.31*run,1.09*leg*unwind):Infinity)
   let ceiling=1
   for(let i=0;i<n;i++){
    const q=contact(i,n)
    const u=q.arc/end
    const press=(.08+(.73+.12*hold)*ease(u/.79))*(.55+.45*clamp(end/(size*.58)))
    const remaining=clamp((end-q.arc)/Math.max(.001,tail))
-   const lift=mix(Math.sqrt(remaining*(2-remaining)),ease(remaining)**.83,flick)
+   const lift=mix(Math.sqrt(remaining*(2-remaining)),mix(ease(remaining)**.82,remaining**1.46,.33),flick)
    if(end-q.arc<tail)ceiling=Math.min(ceiling,q.force)
    // Progressive release on a left sweep, a brief press before rolling
    // out on the right. Shape the actual contact before ink transfer.
    const engage=ease((q.arc-queue[0].arc)/(.76*size))
    const bias=roll*engage*mix(-.22*ease(u/.78),.14*Math.sin(Math.PI*u)**2,ease((x+.22)/.44))
    q.force=mix(Math.min(q.force,ceiling)*(1+bias),press,dot)*lift
-   q.shear+=dot*(.43-.72*u)
+   // Pressure vanishes inside the measured path. The retreating contact
+   // rolls across the tuft; its centre never extends beyond the input.
+   const rollOff=ease(1-remaining)
+   if(!q.tx&&!q.ty){
+    // Release along the last leg, with less load on the outside of the bend.
+    const across=roll*.22+liftOut*.17
+    q.ty=rollOff*(mix(x,ux,unwind)*.21-.34*down)*(.5+flick*.5)+across*ux*4*rollOff*(1-rollOff)
+    q.tx=-rollOff*down*.18-across*uy*4*rollOff*(1-rollOff)
+   }
+   q.shear+=dot*(.43-.72*u)+(1-dot)*(1-flick)*(.32*x-.21*down)*(1-remaining)**.63
    emit(q)
   }
  }
- return {push,finish}
+ return {push,finish,get arc(){return dist},get tip(){return anchor}}
 }

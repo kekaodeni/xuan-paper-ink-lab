@@ -63,10 +63,14 @@ await browserTest(async page=>{
   await state(true)
   await page.click(action)
   if(action==='#paperButton')await page.click('[data-paper="half-sized"]')
-  await state(false)
+  if(action==='#dry'){
+   await state(false)
+   await page.click('#pause')
+  }
+  await state(true)
   const count=()=>page.$eval('#meter',b=>parseInt(b.textContent))
   const t=await count()
-  await page.click('#pause');await state(true);await sleep(180)
+  await sleep(180)
   assert(await count()>t)
   await page.click('#pause');await state(false)
   const held=await count();await sleep(120);assert.equal(await count(),held)

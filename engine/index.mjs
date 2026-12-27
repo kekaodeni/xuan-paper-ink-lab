@@ -1,5 +1,6 @@
+import {contactField} from './contact.mjs'
 import {brush} from './brush-physics.mjs'
-import {device} from './gpu.mjs'
+import {device,shader} from './gpu.mjs'
 import {paperGenerator} from './paper-gen.mjs'
 import {solver} from './lbm-solver.mjs'
 import {optics} from './optical-render.mjs'
@@ -9,18 +10,37 @@ export {papers,pigments} from './presets.mjs'
 export async function createInkEngine(canvas,options={}){
  if(options.evaporation!==undefined&&(!Number.isFinite(options.evaporation)||options.evaporation<0))
   throw RangeError('evaporation')
- const g=device(canvas)
+ const g=device(canvas,options.gridWidth)
+ try{
+  const files=['paper','paper-grid','fiber','leaf','leaf-vertex','lbm-collide-stream',
+   'evaporate-fix','sample','inspect','render-km','archive']
+  if(!options.waterOnly)files.push('surface','advect-pigment','active','brush-deposit','brush-vertex')
+  await Promise.all(files.map(shader))
+  return await assemble(g,options)
+ }catch(err){g.dispose();throw err}
+}
+async function assemble(g,options){
  const paper=await paperGenerator(g,options.seed??1701,options.fiberAngle??0)
  const flow=await solver(g,paper.grid,options)
  const {show,archive}=await optics(g)
  const ink=options.waterOnly?null:await inkLayers(g,paper.grid,flow,options,archive)
- const pen=ink?await brush(g,paper.grid,ink,options.auditBrush):null
+ const contact=ink?contactField(g,paper.grid):null
+ const pen=ink?await brush(g,paper.grid,ink,options.auditBrush,contact):null
  let id,pigment,frames=0
  const guard=options.installGuard?.(g)
+ await g.ready()
  let n=3,acc=0
  const api={
   caps:g.caps,
-  setPaper(name,angle){paper.set(name,angle);id=name;api.clear()},
+  get gridWidth(){return g.width},
+  get gridHeight(){return g.height},
+  get textureStorage(){return g.storage()},
+  setPaper(name,angle){paper.set(name,angle);id=name;api.clear();contact?.set(name)},
+  paperDrag(x,y,dx=1,dy=0){
+   if(![x,y,dx,dy].every(Number.isFinite))throw RangeError('contact')
+   const d=Math.hypot(dx,dy)||1
+   return contact?.drag(x,y,dx/d,dy/d)??0
+  },
   setPigment(name){
    if(!Object.hasOwn(pigments,name))throw Error('未知颜料')
    pigment=Object.keys(pigments).indexOf(name)
@@ -42,17 +62,18 @@ export async function createInkEngine(canvas,options={}){
   // Instant desiccation: release all film pigment into dry pores in one tick.
   dry(){pen?.end();if(ink)ink.run(true);else flow.clear()},
   get reservoir(){return pen?.stock},
+  get settled(){return !!ink?.settled&&!pen?.active},
   clear(){pen?.cancel();acc=0;flow.clear();ink?.clear(id)},
   set substeps(v){if(!Number.isInteger(v)||v<1||v>8)throw RangeError('1–8');n=v},
   get substeps(){return n},
-  dropWater(x=512,y=512,r=30){
-   if(!(x>=0&&x<=1024&&y>=0&&y<=1024&&r>0&&r<=1024))throw RangeError('drop')
+  dropWater(x=g.width/2,y=512,r=30){
+   if(!(x>=0&&x<=g.width&&y>=0&&y<=1024&&r>0&&r<=1024))throw RangeError('drop')
    pen?.flush()
    if(ink)ink.drop(x,y,r,1,0,-1)
    else flow.run([x,y,r])
   },
-  dropInk(x=512,y=512,r=30,load=1,water=1){
-   if(!ink||![x,y,r,load,water].every(Number.isFinite)||x<0||y<0||x>1024||y>1024||r<=0||r>1024||load<0||water<=0)throw RangeError('ink drop')
+  dropInk(x=g.width/2,y=512,r=30,load=1,water=1){
+   if(!ink||![x,y,r,load,water].every(Number.isFinite)||x<0||y<0||x>g.width||y>1024||r<=0||r>1024||load<0||water<=0)throw RangeError('ink drop')
    pen.flush()
    ink.drop(x,y,r,water,load,pigment)
   },
@@ -75,7 +96,7 @@ export async function createInkEngine(canvas,options={}){
   },
   render(view={}){pen?.flush();show(paper.map,flow.current,view,ink,id,pen?.preview());frames++},
   get frames(){return frames},
-  read(i=2,layer='water',rect=[0,0,1024,1024]){
+  read(i=2,layer='water',rect=[0,0,g.width,1024]){
    pen?.flush()
    const {gl}=g
    const t=({water:flow.current,paper:paper.grid,film:ink?.film,mass:ink?.mass})[layer]

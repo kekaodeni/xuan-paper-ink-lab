@@ -1,5 +1,6 @@
 {
   "name": "xuan-paper-ink-lab",
+  "version": "2.0.0",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -16,8 +17,9 @@
     "test:studio": "node tests/layout.mjs && node tests/studio-acceptance.mjs && node tests/studio-load.mjs && node tests/friction.mjs && node tests/music.mjs",
     "test": "npm run test:all",
     "test:layers": "node tests/dry-layers.mjs",
-    "test:all": "npm run test:standalone && npm run test:layers && npm run test:examples && npm run test:physics && npm run test:brush && npm run test:mouse && npm run test:studio",
-    "test:pages": "node tests/pages.mjs"
+    "test:all": "npm run test:standalone && npm run test:layers && npm run test:examples && npm run test:physics && npm run test:brush && npm run test:mouse && npm run test:studio && npm run test:wide",
+    "test:pages": "node tests/pages.mjs",
+    "test:wide": "node tests/verses.mjs && node tests/panorama.mjs && node tests/wide-studio.mjs && node tests/clear-folio.mjs && node tests/paper-ready.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

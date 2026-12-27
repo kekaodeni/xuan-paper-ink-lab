@@ -36,7 +36,7 @@ function field(ctx,fine){
 }
 
 export function friction(context=()=>new AudioContext()){
- let ctx,previous,velocity=0,travel=0
+ let ctx,previous,velocity=0,travel=0,roughness=0
  let voices=[],buffers
  async function enable(on){
   if(!on){
@@ -64,14 +64,14 @@ export function friction(context=()=>new AudioContext()){
   })
  }
  function stop(){
-  previous=null;velocity=travel=0
+  previous=null;velocity=travel=roughness=0
   for(const {gain} of voices){
    const t=ctx.currentTime
    gain.cancelScheduledValues(t)
    gain.setTargetAtTime(0,t,.024)
   }
  }
- function move(p,wet,paper,foil=0,contactScale=1){
+ function move(p,wet,paper,foil=0,contactScale=1,resistance=null){
   if(!voices.length)return
   const last=previous;previous=p
   if(!last)return
@@ -84,25 +84,36 @@ export function friction(context=()=>new AudioContext()){
   const pressure=unit(p.pressure??(.82-.6*speed))
   const [body,edge,mix,scale,variation]=stock[paper]
   const dry=1-unit(wet),t=ctx.currentTime
-  // Irregular spatial modulation follows the motion, even at constant speed.
-  const texture=.44*Math.sin(p.x*.083+p.y*.137)+.35*Math.cos(p.y*.43-p.x*.14)+.21*Math.sin(travel*.39)
-  const across=paper==='hemp-bark'?Math.abs(dy)/d:0
-  const drag=1+variation*texture+.31*across
+  // Energy and brightness use the same rotating friction tensor as the
+  // moving tuft. Average over travelled distance, not pointer report count.
+  // A standalone sound graph without a sheet uses its neutral load.
+  const grip=resistance?resistance(p.x,p.y,dx,dy):1
+  const shift=Math.tanh(3.2*(grip-1))
+  roughness+=(shift-roughness)*(1-Math.exp(-d/(3+8*wet)))
+  const texture=roughness*(.55+.65*dry)
+  const across=Math.max(0,texture)*variation*1.38
+  const drag=1+variation*texture+.25*across
   // Friction work rises with actual travel. Ease in as the hairs bend,
   // then let braking between strokes interrupt the fine rustle.
-  const contact=.32+.68*(1-Math.exp(-travel/32))
+  const contact=.47+.53*(1-Math.exp(-travel/23))
   const slip=.17+.83*Math.sqrt(velocity/(velocity+1.6))
-  // Bring ordinary writing forward, with a soft knee for dry hemp.
-  const energy=scale*contact*slip*Math.sqrt(pressure*speed)*(.008+dry**2)*drag*(1-.87*foil)
+  // Even with a full water bridge, the tuft bends against the paper.
+  // Let the low band carry that slip. Higher bundles engage progressively
+  // as the meniscus recedes. Both bands still vanish at rest or lift.
+  const drive=.345+.245*dry+.418*dry*dry
+  const load=pressure**(.32+.18*dry)
+  const energy=scale*contact*slip*load*Math.sqrt(speed)*drive*drag*(1-.87*foil)
   const level=contactScale*1.04*energy/Math.sqrt(1+4*energy*energy)
+  const bodyMix=.58+.32*wet*wet
+  const edgeMix=mix*2.86*(.17+.83*dry)*(1+.36*across)
   for(const [i,{source,band,cut,gain}] of voices.entries()){
-   const freq=(i?edge:body)*(.86+.26*speed+.15*dry+.055*texture)
-   const slope=i?.019:.026
-   source.playbackRate.setTargetAtTime(.93+.2*speed+.03*texture,t,.036)
+   const freq=(i?edge:body)*(.92+.23*speed+.12*dry+.079*texture)
+   const slope=i?.019:.021
+   source.playbackRate.setTargetAtTime(.93+.2*speed+.041*texture,t,.036)
    band.frequency.setTargetAtTime(freq,t,.028)
-   cut.frequency.setTargetAtTime(freq*(1.05+.68*dry),t,.028)
+   cut.frequency.setTargetAtTime(freq*(1.28+.45*dry),t,.028)
    gain.cancelScheduledValues(t)
-   gain.setTargetAtTime(level*(i?mix*dry*2.86*(1+.36*across):.58),t,slope)
+   gain.setTargetAtTime(level*(i?edgeMix:bodyMix),t,slope)
    // A missed pointer report must not leave a sustained hiss.
    gain.setTargetAtTime(0,t+.041,.032)
   }
